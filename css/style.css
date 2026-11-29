@@ -803,3 +803,73 @@ body.in-room .react-bar {
   background: var(--pink-pale); border-radius: 14px; padding: 14px; margin: 6px 0 14px;
   font-family: 'Nunito', sans-serif; color: var(--panda-black);
 }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, .title, .hub-logo, .tile-name, .love-counter b, .anniv-years, .room-code, .modal-question, .sl-num, .final-score {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+}
+.theme-btn { width: 42px; height: 42px; padding: 0; font-size: 1.15rem; border-radius: 50%; }
+#screen-home .theme-btn { position: absolute; top: 14px; right: 14px; }
+
+/* ---------- Date Night theme ---------- */
+html.night {
+  --night-text: #F8EAF4;
+  --night-muted: #D4B8CE;
+  --night-pink: #FF9EC7;
+  --glass: rgba(255, 255, 255, 0.09);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 182, 213, 0.35);
+}
+html.night body {
+  color: var(--night-text);
+  background: linear-gradient(180deg, #170C2A 0%, #2A1640 40%, #4A1F55 75%, #6E2A5E 100%) fixed;
+}
+html.night body::before, html.night body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ffe1f0, transparent),
+    radial-gradient(1px 1px at 230px 170px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+  background-size: 340px 220px;
+  animation: twinkle 4s ease-in-out infinite;
+}
+html.night body::after { background-size: 470px 310px; background-position: 120px 80px; animation-delay: 2s; opacity: 0.7; }
+@keyframes twinkle { 50% { opacity: 0.35; } }
+html.night .floater { opacity: 0.35; }
+
+html.night h1, html.night h2, html.night h3, html.night .title, html.night .hub-logo,
+html.night .turn-label, html.night .tile-name, html.night .story-next, html.night .bs-title,
+html.night .modal-tag, html.night .draw-word, html.night .love-counter b, html.night .verdict { color: var(--night-pink); }
+html.night .love-counter b { text-shadow: 0 0 18px rgba(255, 133, 179, 0.6); }
+html.night .muted, html.night .story-label, html.night .menu-title, html.night .tile-desc,
+html.night .love-counter span, html.night .gw-log, html.night .guess-feed, html.night .subtitle { color: var(--night-muted); }
+html.night .hub-names, html.night .tile-record { color: var(--night-text); }
+html.night .tile-record.empty { color: rgba(248, 234, 244, 0.45); }
+
+html.night .card, html.night .game-tile, html.night .score-pill, html.night .love-counter div,
+html.night .room-code, html.night .react-row, html.night .sl-dice {
+  background: var(--glass); border-color: var(--glass-border); color: var(--night-text);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(10, 0, 25, 0.35);
+}
+html.night .story-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 133, 179, 0.12)); }
+html.night .modal-content { background: rgba(42, 22, 64, 0.92); border-color: var(--glass-border); color: var(--night-text); }
+html.night .game-tile:hover { border-color: var(--night-pink); box-shadow: 0 10px 30px rgba(255, 133, 179, 0.25); }
+html.night .tag { background: var(--glass-strong); color: var(--night-muted); }
+html.night .btn-secondary { background: var(--glass-strong); color: var(--night-pink); border-color: var(--glass-border); }
+html.night .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+html.night .q-mode.active { background: var(--pink-dark); color: #fff; }
+html.night .input-field { background: var(--glass-strong); color: var(--night-text); border-color: var(--glass-border); }
+html.night .input-field::placeholder { color: rgba(248, 234, 244, 0.5); }
+html.night .modal-answer, html.night .reveal-box, html.night .note-text { color: var(--panda-black); }
+html.night .reveal-box p, html.night .reveal-box strong { color: var(--panda-black); }
+html.night .lobby-card label { color: var(--night-text); }
+html.night .dot { background: var(--night-text); }
+html.night .dots-line.drawn.p1::after { background: var(--night-text); }
+html.night .dots-box.p1 { background: rgba(255, 255, 255, 0.18); }
+html.night .sl-start-label { fill: var(--night-pink); }
+html.night .react-btn:hover { background: var(--glass-strong); }
+html.night .dots-line:not(.drawn)::after { background: rgba(255, 255, 255, 0.14); }
+html.night .dots-line:not(:disabled):hover::after { background: var(--pink-mid); }

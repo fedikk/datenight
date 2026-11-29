@@ -4,6 +4,7 @@ import {
 } from "./firebase.js";
 import { showScreen, $, el } from "./ui.js";
 import { initFloaters, initPeekPanda } from "./fx.js";
+import { initTheme, themeButton } from "./theme.js";
 import { startQuiz, stopQuiz } from "./quiz.js";
 import { startDraw, stopDraw } from "./draw.js";
 import { startArcade, stopArcade } from "./arcade.js";
@@ -140,6 +141,9 @@ async function init() {
   await tryResume();
 }
 
+initTheme();
 initFloaters();
+document.getElementById("screen-home").append(themeButton());
+document.getElementById("hub-actions").append(themeButton());
 initPeekPanda();
 init();
