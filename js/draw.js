@@ -5,6 +5,9 @@ import {
   listenStrokes, clearStrokes, submitGuess, serverNow
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
+import { onBecomesTrue } from "./fx.js";
+const correctWatch = onBecomesTrue();
+const finishWatch = onBecomesTrue();
 
 const COLORS = ["#2D2D2D", "#E91E8C", "#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#8E24AA", "#FFFFFF"];
 const RESULT_PAUSE_MS = 2500;
@@ -126,6 +129,8 @@ function onTick() {
 
 function render() {
   const s = state;
+  correctWatch(s.result === "correct", "draw");
+  finishWatch(!!s.finished, "draw");
   $("draw-score-p1").textContent = `${playerLabel("p1")}: ${s.scores?.p1 || 0}`;
   $("draw-score-p2").textContent = `${playerLabel("p2")}: ${s.scores?.p2 || 0}`;
   $("draw-round").textContent = `Round ${Math.min(s.round, TOTAL_ROUNDS)} of ${TOTAL_ROUNDS}`;

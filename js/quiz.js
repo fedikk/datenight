@@ -6,6 +6,8 @@ import {
   getQuizState, initQuizState, listenQuizState, claimTile, updateQuiz, setRevealReady
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
+import { onBecomesTrue } from "./fx.js";
+const finishWatch = onBecomesTrue();
 
 let unsub = null;
 let roomCode = null;
@@ -42,6 +44,7 @@ function render() {
   $("quiz-turn").textContent = myTurn ? "Your turn to pick 🐼" : `${window.APP.partnerName}'s turn 💕`;
 
   const complete = tiles.every(t => t.answered) && !state.activeQuestion;
+  finishWatch(complete, "quiz");
   $("quiz-board").classList.toggle("hidden", complete);
   $("quiz-final").classList.toggle("hidden", !complete);
   if (complete) return renderFinal();

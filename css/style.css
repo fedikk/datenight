@@ -426,3 +426,80 @@ button, a, input, textarea, canvas { touch-action: manipulation; }
   .gw-grid { gap: 5px; }
   .gw-name { font-size: 0.7rem; }
 }
+
+/* ---------- Pandas & sparkle ---------- */
+body { overflow-x: hidden; }
+.screen { position: relative; z-index: 1; }
+.screen.active { animation: screenIn 0.35s ease-out; }
+@keyframes screenIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+#bg-floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.floater {
+  position: absolute; left: var(--x); bottom: -3rem; font-size: var(--size); opacity: 0.22;
+  animation: floatUp var(--dur) linear var(--delay) infinite;
+}
+@keyframes floatUp {
+  0% { transform: translate(0, 0) rotate(-10deg); }
+  50% { transform: translate(var(--sway), -55vh) rotate(10deg); }
+  100% { transform: translate(0, -110vh) rotate(-10deg); }
+}
+
+#peek-panda {
+  position: fixed; right: 14px; bottom: -14px; z-index: 40; border: none; background: none; padding: 0;
+  cursor: pointer; animation: peek 7s ease-in-out infinite; -webkit-tap-highlight-color: transparent;
+}
+#peek-panda svg { display: block; filter: drop-shadow(0 -2px 6px rgba(233, 30, 140, 0.25)); }
+@keyframes peek { 0%, 70%, 100% { transform: translateY(0); } 78%, 92% { transform: translateY(-10px); } }
+#peek-panda.giggle { animation: giggle 0.6s ease-in-out; }
+@keyframes giggle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-14px) rotate(-8deg); }
+  50% { transform: translateY(-6px) rotate(8deg); }
+  75% { transform: translateY(-12px) rotate(-4deg); }
+}
+.peek-eye { animation: blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.peek-bubble {
+  position: absolute; right: 70px; bottom: 54px; white-space: nowrap; background: #fff; color: var(--pink-dark);
+  border: 2px solid var(--pink-mid); border-radius: 14px 14px 2px 14px; padding: 6px 10px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem;
+  opacity: 0; transform: scale(0.6); transform-origin: bottom right; transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+}
+#peek-panda.talking .peek-bubble { opacity: 1; transform: scale(1); }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.confetti span {
+  position: absolute; top: -3rem; left: var(--x); font-size: var(--size);
+  animation: confettiFall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
+}
+@keyframes confettiFall {
+  to { transform: translate(var(--drift), 110vh) rotate(var(--spin)); }
+}
+
+.game-card { animation: popIn 0.4s ease-out backwards; }
+.hub-grid .game-card:nth-child(2) { animation-delay: 0.05s; }
+.hub-grid .game-card:nth-child(3) { animation-delay: 0.1s; }
+.hub-grid .game-card:nth-child(4) { animation-delay: 0.15s; }
+.hub-grid .game-card:nth-child(5) { animation-delay: 0.2s; }
+.hub-grid .game-card:nth-child(6) { animation-delay: 0.25s; }
+.hub-grid .game-card:nth-child(7) { animation-delay: 0.3s; }
+@keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+.game-card:hover .game-emoji { animation: wiggle 0.5s ease-in-out; }
+@keyframes wiggle { 25% { transform: rotate(-12deg) scale(1.1); } 75% { transform: rotate(12deg) scale(1.1); } }
+.game-emoji { display: inline-block; }
+.btn-primary:not(:disabled):hover { transform: translateY(-1px) scale(1.02); }
+.room-code { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(255, 133, 179, 0.25); } }
+.verdict, .final-score { animation: popIn 0.4s ease-out; }
+
+@media (max-width: 640px) {
+  #peek-panda { right: 8px; bottom: -16px; }
+  #peek-panda svg { width: 66px; height: 46px; }
+  .peek-bubble { right: 54px; bottom: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.screen.active { padding-bottom: max(64px, env(safe-area-inset-bottom)); }
+body:has(.modal:not(.hidden)) #peek-panda { display: none; }

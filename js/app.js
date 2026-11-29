@@ -3,6 +3,7 @@ import {
   listenCurrentGame, setCurrentGame, watchPresence
 } from "./firebase.js";
 import { showScreen, $, el } from "./ui.js";
+import { initFloaters, initPeekPanda } from "./fx.js";
 import { startQuiz, stopQuiz } from "./quiz.js";
 import { startDraw, stopDraw } from "./draw.js";
 import { startArcade, stopArcade } from "./arcade.js";
@@ -137,4 +138,6 @@ async function init() {
   await tryResume();
 }
 
+initFloaters();
+initPeekPanda();
 init();

@@ -6,6 +6,8 @@ import {
   listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
+import { onBecomesTrue } from "./fx.js";
+const winWatch = onBecomesTrue();
 import quoridor from "./quoridor.js";
 import dots from "./dots.js";
 import battleship from "./battleship.js";
@@ -100,6 +102,7 @@ async function pickGame(game) {
 
 function render() {
   if (!state) return;
+  winWatch(!!(state.winner || state.done), active);
   $("arcade-score-p1").textContent = `${TOKEN.p1} ${playerLabel("p1")}: ${state.scores?.p1 || 0}`;
   $("arcade-score-p2").textContent = `${TOKEN.p2} ${playerLabel("p2")}: ${state.scores?.p2 || 0}`;
   if (EXTRA[active]) EXTRA[active].render(state, gameContext());
