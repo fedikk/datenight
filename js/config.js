@@ -1,10 +1,6 @@
-// Paste your Firebase web config here (see SETUP.md).
+// Firebase web config (see SETUP.md). Only the Realtime Database is used, so databaseURL is what matters.
 export const firebaseConfig = {
-  apiKey: "REPLACE_WITH_YOUR_API_KEY",
-  authDomain: "REPLACE.firebaseapp.com",
-  databaseURL: "https://REPLACE-default-rtdb.firebaseio.com",
-  projectId: "REPLACE",
-  storageBucket: "REPLACE.appspot.com",
-  messagingSenderId: "REPLACE",
-  appId: "REPLACE"
+  projectId: "datenight-e9ddf",
+  authDomain: "datenight-e9ddf.firebaseapp.com",
+  databaseURL: "https://datenight-e9ddf-default-rtdb.europe-west1.firebasedatabase.app"
 };
