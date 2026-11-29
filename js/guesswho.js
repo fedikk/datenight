@@ -63,7 +63,7 @@ function fitGrid(grid) {
   for (let cols = 3; cols <= 14; cols++) {
     if (n % cols !== 0) continue; // only layouts where every row is full
     const rows = n / cols;
-    const size = Math.min((W - GAP * (cols - 1)) / cols, ((H - GAP * (rows - 1)) / rows) * CARD_RATIO, 130);
+    const size = Math.min((W - GAP * (cols - 1)) / cols, ((H - GAP * (rows - 1)) / rows) * CARD_RATIO, 190);
     if (size > best.size) best = { size, cols };
   }
   const px = Math.floor(best.size);

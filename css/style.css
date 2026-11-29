@@ -672,3 +672,25 @@ body:has(#screen-home.active, #screen-waiting.active) .react-bar { display: none
   #story-countdown { white-space: nowrap; font-size: 24px; }
   .game-menu { align-content: start; padding-top: 10px; }
 }
+
+/* ---------- Full width: games and hub use the whole screen ---------- */
+#screen-hub.active { max-width: none; }
+#screen-quiz.active, #screen-draw.active, #screen-arcade.active { padding-left: 24px; padding-right: 24px; }
+.game-topbar, .scorebar, #quiz-board, .draw-play, #arcade-game, .gw-wrap, .picker-grid { max-width: none; }
+.ttt-board { width: min(100cqw, 100cqh); }
+.memory-board { width: min(100cqw, 100cqh); }
+.c4-board { width: min(100cqw, 116.6cqh); }
+.q-board { width: min(100cqw, 100cqh); }
+.dots-board { width: min(100cqw, 100cqh); }
+.bs-grid { width: min(100cqw, 100cqh); }
+.bs-col:not(.big) .bs-grid { width: min(100cqw, 100cqh, 420px); }
+#draw-canvas { max-width: none; }
+.guess-area { max-width: 900px; }
+.picker-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .fit-screen .gw-wrap { grid-template-columns: 280px 1fr; }
+  .fit-screen .gw-secret-card .gw-card.small { width: 130px; }
+}
+@media (max-width: 640px) {
+  #screen-quiz.active, #screen-draw.active, #screen-arcade.active { padding-left: 12px; padding-right: 12px; }
+}

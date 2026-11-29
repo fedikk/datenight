@@ -134,7 +134,7 @@ function pickShape(box) {
   const cols = w > h * 1.1 ? 8 : 6;
   const rows = LAST / cols;
   const cw = (w / h) * (rows * CELL + 60) / cols;
-  return { cols, rows, cw: Math.round(Math.max(80, Math.min(190, cw))) };
+  return { cols, rows, cw: Math.round(Math.max(80, Math.min(320, cw))) };
 }
 
 function reshape(box) {
