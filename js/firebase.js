@@ -111,7 +111,7 @@ export async function getQuizState(roomCode) {
 
 export function initQuizState(roomCode, board) {
   return set(roomRef(roomCode, "quiz"), {
-    tiles: board.tiles, scores: { p1: 0, p2: 0 }, currentTurn: "p1", activeQuestion: null, revealReady: null
+    tiles: board.tiles, scores: board.scores, currentTurn: "p1", activeQuestion: null, revealReady: null
   });
 }
 

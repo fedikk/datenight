@@ -4,7 +4,7 @@ A tiny private game hub for two. One of you creates a room, the other joins with
 
 ## Games
 
-- **🎯 Couple Quiz**: a Jeopardy-style board with 6 categories (Love, Movies, Food & Travel, Silly & Dares, About Us, Random). Take turns picking tiles. The picker answers out loud and marks ✅ or ❌. **About Us** tiles: you both answer secretly, then reveal together.
+- **🎯 Couple Quiz**: a Jeopardy-style board of 90 couple questions in 6 categories (Our Story, Who's More Likely, Know Me, Dreams & Future, Deep Talk, Just for Fun). Take turns picking tiles. You both answer secretly, then reveal together. If your answers match, the tile's points go to your shared team score, and the end screen shows how in sync you are.
 - **🎨 Draw & Guess**: 6 rounds, 60 seconds each. One draws, the other guesses. Guessing earns 200 pts (+50 if within the first 20 s) and the artist gets 100.
 - **🕹️ Mini Arcade**: Tic-tac-toe (best of 3, 🐼 vs 💕), Memory Cards and Connect 4.
 

@@ -1,5 +1,7 @@
 import { QUESTIONS, CATEGORIES, POINTS } from "../data/questions.js";
-import { buildBoard, awardPoints, isBoardComplete, bothReady } from "./quiz-logic.js";
+import {
+  buildBoard, isBoardComplete, bothReady, whoMatch, addTeamPoints, syncPercent, fillName, MAX_TEAM_POINTS
+} from "./quiz-logic.js";
 import {
   getQuizState, initQuizState, listenQuizState, claimTile, updateQuiz, setRevealReady
 } from "./firebase.js";
@@ -18,7 +20,8 @@ export async function startQuiz(code) {
   roomCode = code;
   showScreen("quiz");
   const existing = await getQuizState(roomCode);
-  if (me() === "p1" && (!existing || isBoardComplete(existing))) {
+  const outdated = existing && existing.scores?.team === undefined;
+  if (me() === "p1" && (!existing || outdated || isBoardComplete(existing))) {
     await initQuizState(roomCode, buildBoard(QUESTIONS));
   }
   unsub = listenQuizState(roomCode, s => { state = s; render(); });
@@ -35,8 +38,7 @@ function render() {
   const tiles = Object.values(state.tiles);
   const myTurn = state.currentTurn === me();
 
-  $("score-p1").textContent = `${playerLabel("p1")}: ${state.scores?.p1 || 0}`;
-  $("score-p2").textContent = `${playerLabel("p2")}: ${state.scores?.p2 || 0}`;
+  $("quiz-team-score").textContent = `💕 In sync: ${state.scores?.team || 0} pts`;
   $("quiz-turn").textContent = myTurn ? "Your turn to pick 🐼" : `${window.APP.partnerName}'s turn 💕`;
 
   const complete = tiles.every(t => t.answered) && !state.activeQuestion;
@@ -67,16 +69,23 @@ function render() {
 
 async function onTileClick(index, tile) {
   if (!(await claimTile(roomCode, index))) return;
-  const q = questionById(tile.questionId);
-  await updateQuiz(roomCode, {
-    activeQuestion: { id: q.id, pickedBy: me(), answerShown: false },
-    revealReady: null
+  await updateQuiz(roomCode, { activeQuestion: { id: tile.questionId, pickedBy: me() }, revealReady: null });
+}
+
+function finishQuestion(matched) {
+  if (!state?.activeQuestion) return;
+  const q = questionById(state.activeQuestion.id);
+  return updateQuiz(roomCode, {
+    activeQuestion: null,
+    revealReady: null,
+    currentTurn: other(state.activeQuestion.pickedBy),
+    scores: matched ? addTeamPoints(state.scores, q.points) : (state.scores || { team: 0 })
   });
 }
 
-function finishQuestion(patch = {}) {
-  const picker = state.activeQuestion.pickedBy;
-  return updateQuiz(roomCode, { activeQuestion: null, revealReady: null, currentTurn: other(picker), ...patch });
+function answerLabel(q, answer) {
+  if (q.type === "who") return answer ? playerLabel(answer) : "🤐";
+  return answer || "🤐 (no answer)";
 }
 
 function renderModal() {
@@ -85,69 +94,68 @@ function renderModal() {
   if (!active) { lastQuestionId = null; return; }
 
   const q = questionById(active.id);
-  const isPicker = active.pickedBy === me();
-  const isNew = lastQuestionId !== active.id;
+  const picker = playerLabel(active.pickedBy);
+  if (lastQuestionId !== active.id) $("my-answer").value = "";
   lastQuestionId = active.id;
 
   const cat = CATEGORIES.find(c => c.key === q.category);
-  $("quiz-category-label").textContent = `${cat.label} · ${q.points} pts · picked by ${playerLabel(active.pickedBy)}`;
-  $("quiz-question-text").textContent = q.text;
+  $("quiz-category-label").textContent = `${cat.label} · ${q.points} pts · picked by ${picker}`;
+  $("quiz-question-text").textContent = fillName(q.text, picker);
 
-  const aboutUs = q.type === "aboutus";
-  $("quiz-standard-section").classList.toggle("hidden", aboutUs);
-  $("quiz-aboutus-section").classList.toggle("hidden", !aboutUs);
-
-  if (!aboutUs) {
-    $("quiz-answer-text").textContent = q.answer;
-    $("quiz-answer-text").classList.toggle("hidden", !active.answerShown);
-    $("btn-show-answer").classList.toggle("hidden", !isPicker || active.answerShown);
-    $("btn-correct").classList.toggle("hidden", !isPicker || !active.answerShown);
-    $("btn-wrong").classList.toggle("hidden", !isPicker || !active.answerShown);
-    $("quiz-judge-wait").textContent = isPicker
-      ? (active.answerShown ? "Did you get it right? Be honest 😇" : "Say your answer out loud, then reveal!")
-      : `${playerLabel(active.pickedBy)} is answering… 🤔`;
-    return;
-  }
-
-  if (isNew) {
-    $("my-answer").value = "";
-  }
   const ready = state.revealReady || {};
   const iAmReady = !!ready[me()]?.ready;
   const revealed = bothReady(ready);
-  $("my-answer").disabled = iAmReady;
-  $("btn-reveal-ready").classList.toggle("hidden", iAmReady);
-  $("aboutus-wait").textContent = revealed ? "" : iAmReady ? `Waiting for ${window.APP.partnerName}… 🐼` : "";
-  $("aboutus-reveal").classList.toggle("hidden", !revealed);
-  $("btn-aboutus-done").classList.toggle("hidden", !revealed);
+  const isWho = q.type === "who";
+
+  $("quiz-hint").textContent = revealed ? ""
+    : isWho ? "Secretly tap a name. Same pick = points for both of you 💕"
+    : q.category === "knowme"
+      ? (active.pickedBy === me() ? "Answer truthfully, then see if your partner knows you 😏" : `Guess what ${picker} will say 🤔`)
+      : "Write your answer secretly. If you both say the same thing, you score together 💕";
+
+  $("quiz-text-input").classList.toggle("hidden", isWho || iAmReady);
+  $("quiz-who-input").classList.toggle("hidden", !isWho || iAmReady);
+  $("who-p1").textContent = playerLabel("p1");
+  $("who-p2").textContent = playerLabel("p2");
+  $("quiz-wait").textContent = iAmReady && !revealed ? `Locked in! Waiting for ${window.APP.partnerName}… 🐼` : "";
+
+  $("quiz-reveal").classList.toggle("hidden", !revealed);
   if (revealed) {
     for (const p of ["p1", "p2"]) {
       $(`reveal-name-${p}`).textContent = playerLabel(p);
-      $(`reveal-${p}`).textContent = ready[p].answer || "🤐 (no answer)";
+      $(`reveal-${p}`).textContent = answerLabel(q, ready[p].answer);
     }
   }
+
+  const autoMatch = isWho && revealed && whoMatch(ready);
+  $("quiz-verdict").classList.toggle("hidden", !(isWho && revealed));
+  $("quiz-verdict").textContent = autoMatch ? `Match! +${q.points} pts 💕` : "You disagree! 😂";
+  $("btn-quiz-next").classList.toggle("hidden", !(isWho && revealed));
+  $("quiz-judge").classList.toggle("hidden", !(revealed && !isWho));
 }
 
 function renderFinal() {
-  const s = state.scores || { p1: 0, p2: 0 };
-  const winner = s.p1 === s.p2 ? null : s.p1 > s.p2 ? "p1" : "p2";
-  const box = $("quiz-final");
+  const team = state.scores?.team || 0;
+  const pct = syncPercent(team);
+  const verdict = pct >= 80 ? "Certified soulmates 💞🐼"
+    : pct >= 50 ? "Pretty in sync, cuties 🐼💕"
+    : pct >= 25 ? "Still learning each other, and that's the fun part 😄"
+    : "Opposites attract 😂💕";
   const again = el("button", { className: "btn-primary", textContent: "Play again 🔁" });
   again.addEventListener("click", () => initQuizState(roomCode, buildBoard(QUESTIONS)));
-  box.replaceChildren(
+  $("quiz-final").replaceChildren(
     el("h2", { textContent: "Board cleared! 🎉" }),
-    el("p", { className: "final-score", textContent: `${playerLabel("p1")} ${s.p1} — ${s.p2} ${playerLabel("p2")}` }),
-    el("p", { textContent: winner ? `${playerLabel(winner)} wins! 👑🐼` : "It's a tie! Perfect match 💕" }),
+    el("p", { className: "final-score", textContent: `${pct}% in sync` }),
+    el("p", { className: "muted", textContent: `${team} / ${MAX_TEAM_POINTS} pts together` }),
+    el("p", { textContent: verdict }),
     again
   );
 }
 
-$("btn-show-answer").addEventListener("click", () => updateQuiz(roomCode, { "activeQuestion/answerShown": true }));
-$("btn-correct").addEventListener("click", () => {
-  const q = questionById(state.activeQuestion.id);
-  finishQuestion({ scores: awardPoints(state.scores || { p1: 0, p2: 0 }, me(), q.points) });
-});
-$("btn-wrong").addEventListener("click", () => finishQuestion());
 $("btn-reveal-ready").addEventListener("click", () =>
   setRevealReady(roomCode, me(), $("my-answer").value.trim()));
-$("btn-aboutus-done").addEventListener("click", () => finishQuestion());
+$("who-p1").addEventListener("click", () => setRevealReady(roomCode, me(), "p1"));
+$("who-p2").addEventListener("click", () => setRevealReady(roomCode, me(), "p2"));
+$("btn-match").addEventListener("click", () => finishQuestion(true));
+$("btn-nomatch").addEventListener("click", () => finishQuestion(false));
+$("btn-quiz-next").addEventListener("click", () => finishQuestion(whoMatch(state?.revealReady)));

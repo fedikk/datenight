@@ -75,9 +75,8 @@
       <span></span>
     </div>
     <div id="quiz-scores" class="scorebar">
-      <span id="score-p1" class="score-pill"></span>
+      <span id="quiz-team-score" class="score-pill"></span>
       <span id="quiz-turn" class="turn-label"></span>
-      <span id="score-p2" class="score-pill"></span>
     </div>
     <div id="quiz-board"></div>
     <div id="quiz-final" class="card final-card hidden"></div>
@@ -87,26 +86,27 @@
         <p id="quiz-category-label" class="modal-tag"></p>
         <p id="quiz-question-text" class="modal-question"></p>
 
-        <div id="quiz-standard-section">
-          <p id="quiz-answer-text" class="modal-answer hidden"></p>
-          <div class="modal-actions">
-            <button id="btn-show-answer" class="btn-secondary">Show answer 👀</button>
-            <button id="btn-correct" class="btn-primary">✅ Correct</button>
-            <button id="btn-wrong" class="btn-secondary">❌ Wrong</button>
+        <div id="quiz-answer-section">
+          <p id="quiz-hint" class="muted"></p>
+          <div id="quiz-text-input" class="answer-input">
+            <textarea id="my-answer" class="input-field" rows="2" maxlength="140" placeholder="Your secret answer…"></textarea>
+            <button id="btn-reveal-ready" class="btn-primary">Lock it in 🔒</button>
           </div>
-          <p id="quiz-judge-wait" class="muted"></p>
-        </div>
-
-        <div id="quiz-aboutus-section">
-          <p class="muted">Answer secretly, then reveal together. No points, just giggles 💕</p>
-          <textarea id="my-answer" class="input-field" rows="2" maxlength="140" placeholder="Your answer…"></textarea>
-          <button id="btn-reveal-ready" class="btn-primary">Ready to reveal 🐼</button>
-          <p id="aboutus-wait" class="muted"></p>
-          <div id="aboutus-reveal" class="reveal-grid hidden">
+          <div id="quiz-who-input" class="who-buttons">
+            <button id="who-p1" class="btn-who"></button>
+            <button id="who-p2" class="btn-who"></button>
+          </div>
+          <p id="quiz-wait" class="muted"></p>
+          <div id="quiz-reveal" class="reveal-grid hidden">
             <div class="reveal-box"><strong id="reveal-name-p1"></strong><p id="reveal-p1"></p></div>
             <div class="reveal-box"><strong id="reveal-name-p2"></strong><p id="reveal-p2"></p></div>
           </div>
-          <button id="btn-aboutus-done" class="btn-primary hidden">Next 🐼</button>
+          <p id="quiz-verdict" class="verdict hidden"></p>
+          <div id="quiz-judge" class="modal-actions hidden">
+            <button id="btn-match" class="btn-primary">We match! 💕</button>
+            <button id="btn-nomatch" class="btn-secondary">Not quite 🙈</button>
+          </div>
+          <button id="btn-quiz-next" class="btn-primary hidden">Next 🐼</button>
         </div>
       </div>
     </div>

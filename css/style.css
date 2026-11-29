@@ -129,8 +129,7 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
   background: var(--pink-light); border-radius: 12px; padding: 10px; font-weight: 800; font-size: 1.1rem;
 }
 .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
-#quiz-aboutus-section { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-#quiz-aboutus-section.hidden { display: none; }
+#quiz-answer-section { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .reveal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 .reveal-box { background: var(--pink-pale); border: 2px solid var(--pink-mid); border-radius: 12px; padding: 10px; }
 .reveal-box p { margin: 6px 0 0; font-size: 1.1rem; word-break: break-word; }
@@ -270,3 +269,15 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
   .reveal-grid { grid-template-columns: 1fr; }
   .room-code { font-size: 2.6rem; }
 }
+
+/* ---------- Quiz answers ---------- */
+.answer-input { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; }
+.answer-input.hidden, .who-buttons.hidden { display: none; }
+.who-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.btn-who {
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.2rem; padding: 18px 10px;
+  border-radius: 16px; border: 3px solid var(--pink-mid); background: var(--pink-pale);
+  color: var(--pink-dark); cursor: pointer; transition: transform 0.1s, background 0.15s;
+}
+.btn-who:hover { background: var(--pink-light); transform: scale(1.03); }
+.verdict { font-size: 1.3rem; font-weight: 800; color: var(--pink-dark); margin: 4px 0; }
