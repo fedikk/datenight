@@ -1,5 +1,5 @@
 import { freshDots, applyLine, DOTS_N } from "./dots-logic.js";
-import { el } from "./ui.js";
+import { el, fitBox } from "./ui.js";
 
 function render(s, ctx) {
   const { me, TOKEN } = ctx;
@@ -34,7 +34,7 @@ function render(s, ctx) {
       grid.append(btn);
     }
   }
-  ctx.board.replaceChildren(grid);
+  ctx.board.replaceChildren(fitBox(grid));
 }
 
 export default { fresh: freshDots, render, boxScores: true };

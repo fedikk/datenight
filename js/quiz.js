@@ -61,7 +61,7 @@ function render() {
         textContent: tile.answered ? "🐼" : points,
         disabled: tile.answered || !myTurn || !!state.activeQuestion
       });
-      btn.dataset.cat = c.label;
+      btn.dataset.cat = c.short;
       btn.addEventListener("click", () => onTileClick(index, tile));
       board.append(btn);
     });

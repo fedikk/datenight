@@ -536,3 +536,91 @@ body:has(.modal:not(.hidden)) #peek-panda { display: none; }
 @media (max-width: 640px) {
   .sl-dice { font-size: 2.4rem; width: 54px; height: 54px; }
 }
+
+/* ---------- Guess Who: everything on one screen ---------- */
+.screen.active.fit-screen { height: 100dvh; min-height: 0; overflow: hidden; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+body:has(.fit-screen.active) #peek-panda { display: none; }
+.fit-screen #arcade-game { flex: 1; min-height: 0; width: 100%; gap: 6px; }
+.fit-screen #arcade-board { flex: 1; min-height: 0; }
+.fit-screen .gw-wrap { height: 100%; max-width: none; gap: 6px; }
+.fit-screen .gw-top { grid-template-columns: auto 1fr; justify-items: stretch; align-items: center; gap: 10px; }
+.fit-screen .gw-secret .muted { font-size: 0.7rem; margin: 0 0 2px; }
+.fit-screen .gw-secret-card .gw-card.small { width: 62px; }
+.fit-screen .gw-hint { font-size: 0.8rem; text-align: center; }
+.fit-screen .gw-grid {
+  flex: 1 1 0; min-height: 0; display: grid; gap: 6px; justify-content: center; align-content: center;
+}
+.fit-screen .gw-grid .gw-card {
+  width: var(--card-w); aspect-ratio: 4 / 5; padding: 1px 1px 3px; border-radius: calc(var(--card-w) * 0.14);
+}
+.fit-screen .gw-grid .gw-name { font-size: clamp(0.5rem, calc(var(--card-w) * 0.15), 0.85rem); margin-top: 0; }
+.fit-screen #arcade-game > .modal-actions { margin-top: 0; }
+.fit-screen #arcade-game > .modal-actions button { padding: 6px 14px; font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .fit-screen .gw-panel { gap: 6px; }
+  .fit-screen .gw-incoming { padding: 8px; }
+  .fit-screen .gw-q { font-size: 0.95rem; }
+  .fit-screen .gw-log li:not(:first-child) { display: none; }
+  .fit-screen .gw-ask .btn-primary, .fit-screen .gw-panel > .btn-secondary { padding: 8px 12px; font-size: 0.9rem; }
+  .fit-screen .gw-wait { font-size: 0.85rem; }
+}
+.fit-screen .gw-incoming .modal-actions { flex-wrap: nowrap; gap: 8px; margin-top: 4px; }
+.fit-screen .gw-incoming .modal-actions button { padding: 7px 14px; font-size: 0.9rem; }
+.fit-screen .gw-q { margin-bottom: 2px; }
+
+/* ---------- Every game fits the screen: no scrolling ---------- */
+#screen-quiz.active, #screen-draw.active, #screen-arcade.active {
+  height: 100dvh; min-height: 0; overflow-y: auto;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+body:has(#screen-quiz.active, #screen-draw.active, #screen-arcade.active) #peek-panda { display: none; }
+
+/* a box that takes the leftover space; the board inside scales to the largest size that fits */
+.fit-box {
+  flex: 1 1 0; min-height: 0; width: 100%; container-type: size;
+  display: flex; align-items: center; justify-content: center;
+}
+.fit-box.big { flex-grow: 1.8; }
+
+/* Quiz: the tile grid fills the screen */
+#quiz-board:not(.hidden) { flex: 1 1 0; min-height: 0; grid-template-rows: auto; grid-auto-rows: 1fr; }
+#quiz-board .quiz-tile { aspect-ratio: auto; min-height: 0; }
+
+/* Draw & Guess: the canvas keeps 3:2 inside whatever is left */
+.draw-play:not(.hidden) { flex: 1 1 0; min-height: 0; }
+#draw-canvas { width: min(100cqw, 150cqh); max-width: 600px; height: auto; }
+
+/* Arcade: the board area takes the rest of the screen */
+#arcade-game:not(.hidden) { flex: 1 1 0; min-height: 0; width: 100%; gap: 6px; }
+#arcade-board { flex: 1 1 0; min-height: 0; flex-direction: column; align-items: center; }
+#arcade-board > div:not(.fit-box) { height: 100%; width: 100%; }
+#arcade-game > .modal-actions { margin-top: 0; }
+
+.ttt-board { width: min(100cqw, 100cqh, 460px); }
+.memory-board { width: min(100cqw, 100cqh, 520px); }
+.c4-board { width: min(100cqw, 116cqh, 560px); }
+.q-board { width: min(100cqw, 100cqh, 560px); }
+.dots-board { width: min(100cqw, 100cqh, 520px); }
+.bs-grid, .bs-grid.mine { width: min(100cqw, 100cqh, 460px); }
+.sl-board { width: min(100cqw, 69.7cqh, 520px); }
+.q-wrap, .bs-wrap, .sl-wrap { gap: 6px; }
+.bs-title, .bs-last { margin: 0; }
+
+@media (max-width: 640px) {
+  #quiz-board:not(.hidden) { grid-template-rows: none; }
+  .draw-word { min-height: 0; }
+  .draw-role { font-size: 0.9rem; }
+  .sl-controls { gap: 10px; }
+  .sl-roll { padding: 10px 20px; }
+  .sl-msg { font-size: 0.9rem; }
+}
+
+/* boards keep exact proportions so gaps never push them past their box */
+.ttt-board { aspect-ratio: 1; grid-template-rows: repeat(3, 1fr); }
+.memory-board { aspect-ratio: 1; grid-template-rows: repeat(4, 1fr); }
+.bs-grid { aspect-ratio: 1; grid-template-rows: repeat(8, 1fr); }
+.c4-board { aspect-ratio: 7 / 6; grid-template-rows: repeat(6, 1fr); width: min(100cqw, 116.6cqh, 560px); }
+.ttt-cell, .memory-card, .bs-cell, .c4-cell { aspect-ratio: auto; min-height: 0; min-width: 0; }
+.quiz-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.quiz-tile::before { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quiz-tile::before { flex-shrink: 0; line-height: 1.2; }

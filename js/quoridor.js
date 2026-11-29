@@ -1,5 +1,5 @@
 import { freshQuoridor, validMoves, wallValid, applyMove, applyWall, QSIZE } from "./quoridor-logic.js";
-import { el } from "./ui.js";
+import { el, fitBox } from "./ui.js";
 
 // Board geometry in % of the square board: 9 cells + 8 gaps.
 const GAP = 2.2;
@@ -70,7 +70,7 @@ function render(s, ctx) {
     textContent: `🧱 Walls left: you ${left[me] ?? 0} · ${ctx.partner} ${left[me === "p1" ? "p2" : "p1"] ?? 0}`
   });
 
-  const children = [modes, info, board];
+  const children = [modes, info, fitBox(board)];
   if (ghost) {
     const ok = wallValid(s, ghost);
     const confirm = el("button", { className: "btn-primary", textContent: "Place wall ✅", disabled: !ok });

@@ -1,5 +1,5 @@
 import { freshBattleship, randomFleet, setReady, shoot, BS_SIZE } from "./battleship-logic.js";
-import { el } from "./ui.js";
+import { el, fitBox } from "./ui.js";
 
 const other = p => (p === "p1" ? "p2" : "p1");
 const shipsOf = fleet => Object.values(fleet || {}).map(ship => Object.values(ship.cells));
@@ -38,7 +38,7 @@ function render(s, ctx) {
     ready.addEventListener("click", () => ctx.move(cur => (cur.phase === "setup" ? setReady(cur, me) : undefined)));
     ctx.board.replaceChildren(el("div", { className: "bs-wrap" }, [
       el("p", { className: "bs-title", textContent: "Your fleet ⚓" }),
-      myFleet,
+      fitBox(myFleet),
       el("div", { className: "modal-actions" }, [shuffle, ready])
     ]));
     return;
@@ -65,9 +65,9 @@ function render(s, ctx) {
   ctx.board.replaceChildren(el("div", { className: "bs-wrap" }, [
     el("p", { className: "bs-last", textContent: lastText }),
     el("p", { className: "bs-title", textContent: `${ctx.partner}'s sea · ${shipsLeft} ship${shipsLeft === 1 ? "" : "s"} left` }),
-    enemy,
+    fitBox(enemy, "big"),
     el("p", { className: "bs-title", textContent: "Your fleet ⚓" }),
-    myFleet
+    fitBox(myFleet)
   ]));
 }
 

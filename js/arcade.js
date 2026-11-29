@@ -5,7 +5,7 @@ import { generateMemoryCards } from "../data/cards.js";
 import {
   listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove
 } from "./firebase.js";
-import { showScreen, $, el, other, playerLabel } from "./ui.js";
+import { showScreen, $, el, other, playerLabel, fitBox } from "./ui.js";
 import { onBecomesTrue } from "./fx.js";
 const winWatch = onBecomesTrue();
 import quoridor from "./quoridor.js";
@@ -84,6 +84,7 @@ export function startArcade(code) {
     active = game;
     state = null;
     $("arcade-picker").classList.toggle("hidden", !!game);
+    $("screen-arcade").classList.toggle("fit-screen", game === "guesswho");
     $("arcade-game").classList.toggle("hidden", !game);
     if (game) unsubGame = listenArcade(roomCode, game, s => { state = s; render(); });
   });
@@ -94,6 +95,7 @@ export function stopArcade() {
   if (unsubGame) unsubGame();
   unsubActive = unsubGame = null;
   active = state = null;
+  $("screen-arcade").classList.remove("fit-screen");
 }
 
 async function pickGame(game) {
@@ -146,7 +148,7 @@ function renderTTT() {
     }));
     board.append(btn);
   });
-  $("arcade-board").replaceChildren(board);
+  $("arcade-board").replaceChildren(fitBox(board));
 }
 
 // ---------- Memory ----------
@@ -173,7 +175,7 @@ function renderMemory() {
     btn.addEventListener("click", () => flipCard(i));
     grid.append(btn);
   });
-  $("arcade-board").replaceChildren(grid);
+  $("arcade-board").replaceChildren(fitBox(grid));
   if (flipped.length === 2) scheduleFlipBack(flipped);
   else flipBackFor = null;
 }
@@ -239,7 +241,7 @@ function renderC4() {
     }));
     grid.append(btn);
   });
-  $("arcade-board").replaceChildren(grid);
+  $("arcade-board").replaceChildren(fitBox(grid));
 }
 
 // ---------- Wiring ----------

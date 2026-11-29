@@ -154,7 +154,7 @@ function render() {
   $("guess-area").classList.toggle("hidden", drawing || !!s.result);
 
   const feed = $("guess-feed");
-  feed.replaceChildren(...Object.values(s.guesses || {}).slice(-6).reverse().map(g =>
+  feed.replaceChildren(...Object.values(s.guesses || {}).slice(-3).reverse().map(g =>
     el("li", { textContent: `${playerLabel(g.by)}: ${g.text}` })));
 
   const banner = $("draw-result");

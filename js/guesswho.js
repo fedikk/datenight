@@ -46,7 +46,28 @@ function build(ctx) {
   yes.addEventListener("click", () => ui.ctx.move(cur => answer(cur, ui.ctx.me, true)));
   no.addEventListener("click", () => ui.ctx.move(cur => answer(cur, ui.ctx.me, false)));
 
+  const grid = root.querySelector(".gw-grid");
+  new ResizeObserver(() => fitGrid(grid)).observe(grid);
+
   return { root, form, input, guessBtn, incoming, ctx };
+}
+
+// Pick the column count that gives the biggest cards while all 40 fit the space left on screen.
+const CARD_RATIO = 0.8; // width / height
+const GAP = 6;
+function fitGrid(grid) {
+  const W = grid.clientWidth, H = grid.clientHeight;
+  if (!W || !H) return;
+  const n = CHARACTERS.length;
+  let best = { size: 0, cols: 5 };
+  for (let cols = 3; cols <= 14; cols++) {
+    const rows = Math.ceil(n / cols);
+    const size = Math.min((W - GAP * (cols - 1)) / cols, ((H - GAP * (rows - 1)) / rows) * CARD_RATIO, 130);
+    if (size > best.size) best = { size, cols };
+  }
+  const px = Math.floor(best.size);
+  grid.style.gridTemplateColumns = `repeat(${best.cols}, ${px}px)`;
+  grid.style.setProperty("--card-w", `${px}px`);
 }
 
 function render(s, ctx) {

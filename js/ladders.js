@@ -1,5 +1,5 @@
 import { freshLadders, applyRoll, LAST, COLS, LADDERS, SNAKES, LOVE, LOVE_PROMPTS } from "./ladders-logic.js";
-import { el } from "./ui.js";
+import { el, fitBox } from "./ui.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const W = 600, H = 860, CELL = 100;
@@ -108,7 +108,7 @@ function build(ctx) {
   const roll = el("button", { className: "btn-primary sl-roll", textContent: "Roll 🎲" });
   const msg = el("p", { className: "sl-msg" });
   const love = el("div", { className: "sl-lovecard card hidden" });
-  const root = el("div", { className: "sl-wrap" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love, svg]);
+  const root = el("div", { className: "sl-wrap" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love, fitBox(svg)]);
   roll.addEventListener("click", () => {
     if (animating) return;
     roll.disabled = true;
