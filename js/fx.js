@@ -2,7 +2,7 @@ import { el } from "./ui.js";
 import { mascotMoment } from "./couple.js";
 
 const FLOATERS = ["🐼", "💕", "🎋", "🌸", "🐼", "💗", "🐼", "✨"];
-const CONFETTI = ["🐼", "💕", "💖", "🎉", "🌸", "✨", "🐾"];
+const CONFETTI = ["♥", "♥", "✿", "★", "♥", "✦"];
 const PEEK_LINES = ["Boop! 🐼", "You two are cute 💕", "Snack break? 🎋", "Go go go! ✨", "I'm rooting for both of you 🐾", "Hehe 🙈"];
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

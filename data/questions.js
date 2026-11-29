@@ -1,10 +1,10 @@
 export const CATEGORIES = [
-  { key: "story", label: "💕 Our Story", short: "💕 Story" },
-  { key: "likely", label: "🤔 Who's More Likely", short: "🤔 Likely" },
-  { key: "knowme", label: "🐼 Know Me", short: "🐼 Know Me" },
-  { key: "future", label: "🔮 Dreams & Future", short: "🔮 Future" },
-  { key: "deep", label: "💬 Deep Talk", short: "💬 Deep" },
-  { key: "fun", label: "😂 Just for Fun", short: "😂 Fun" }
+  { key: "story", label: "Our story", short: "Story" },
+  { key: "likely", label: "Who's more likely", short: "Likely" },
+  { key: "knowme", label: "Know me", short: "Know me" },
+  { key: "future", label: "Dreams & future", short: "Future" },
+  { key: "deep", label: "Deep talk", short: "Deep" },
+  { key: "fun", label: "Just for fun", short: "Fun" }
 ];
 
 export const POINTS = [100, 200, 300, 400, 500];

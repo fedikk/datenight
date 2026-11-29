@@ -3,7 +3,7 @@ import {
   listenCurrentGame, setCurrentGame, watchPresence
 } from "./firebase.js";
 import { showScreen, $, el } from "./ui.js";
-import { initFloaters, initPeekPanda } from "./fx.js";
+
 import { initTheme, themeButton } from "./theme.js";
 import { pandaCouple } from "./couple.js";
 import { startQuiz, stopQuiz } from "./quiz.js";
@@ -114,7 +114,7 @@ function setBanner(partnerOnline) {
 
 document.addEventListener("room-ready", () => {
   const { roomCode, playerId, playerName, partnerName } = window.APP;
-  $("hub-greeting").textContent = `${playerName} 💕 ${partnerName}`;
+  $("hub-greeting").textContent = `${playerName} & ${partnerName}`;
   $("hub-room-code").textContent = roomCode;
   listenCurrentGame(roomCode, goTo);
   watchPresence(roomCode, playerId, setBanner);
@@ -144,8 +144,6 @@ async function init() {
 
 initTheme();
 $("panda-mascot").replaceChildren(pandaCouple("home-couple"));
-initFloaters();
 document.getElementById("screen-home").append(themeButton());
-document.getElementById("hub-actions").append(themeButton());
-initPeekPanda();
+document.getElementById("hub-actions").prepend(themeButton());
 init();

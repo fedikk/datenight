@@ -63,7 +63,7 @@ function render() {
       const tile = tiles[index];
       const btn = el("button", {
         className: "quiz-tile" + (tile.answered ? " answered" : ""),
-        textContent: tile.answered ? "🐼" : points,
+        textContent: tile.answered ? "♥" : points,
         disabled: tile.answered || !myTurn || !!state.activeQuestion
       });
       btn.dataset.cat = c.short;

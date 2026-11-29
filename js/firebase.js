@@ -245,7 +245,9 @@ export function listenReactions(roomCode, cb) {
 }
 
 export function sendNote(toKey, note) {
-  return set(coupleRef(`notes/${toKey}`), { ...note, at: serverNow() });
+  const stamped = { ...note, at: serverNow() };
+  set(coupleRef(`lastnote/${toKey}`), stamped);
+  return set(coupleRef(`notes/${toKey}`), stamped);
 }
 
 export function listenNote(myKey, cb) {
@@ -260,4 +262,9 @@ export function clearNote(myKey) {
 export async function claimOnce(roomCode, path) {
   const result = await runTransaction(roomRef(roomCode, path), done => (done ? undefined : true));
   return result.committed;
+}
+
+// The latest note someone received, kept for the sticky note on the hub (the pop-up copy is cleared once read).
+export function listenLastNote(myKey, cb) {
+  return onValue(coupleRef(`lastnote/${myKey}`), snap => cb(snap.val()));
 }

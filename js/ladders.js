@@ -7,8 +7,8 @@ const CELL = 100;
 let geo = { cols: COLS, rows: LAST / COLS, cw: CELL };
 const boardW = () => geo.cols * geo.cw;
 const boardH = () => geo.rows * CELL + 60;
-const TILE_COLORS = ["#FFD6E8", "#FFE9A8", "#CFE8FF", "#D8F5D6", "#E6D9FF", "#FFD8C2"];
-const SNAKE_COLORS = ["#66BB6A", "#9575CD", "#FF8A65", "#4DB6AC", "#F06292"];
+const TILE_COLORS = ["#EBCACB", "#D3E2CF", "#CFDFE8", "#F0E3BC", "#DDD2E6", "#E9D4CB"];
+const SNAKE_COLORS = ["#7E9E7B", "#9A86B4", "#C98B6B", "#6E9FB3", "#B8475F"];
 const DICE = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 const STEP_MS = 230, SLIDE_MS = 750, ROLL_MS = 650;
 const OFFSET = { p1: [-15, -6], p2: [15, 6] };
@@ -74,7 +74,7 @@ function buildBoard(TOKEN) {
   for (let n = 1; n <= LAST; n++) {
     const { x, y } = center(n);
     const g = s("g", { class: "sl-tile" + (n === LAST ? " finish" : "") });
-    g.append(s("rect", { x: x - geo.cw / 2 + 7, y: y - 43, width: geo.cw - 14, height: 86, rx: 22, fill: n === LAST ? "#FF85B3" : TILE_COLORS[n % TILE_COLORS.length] }));
+    g.append(s("rect", { x: x - geo.cw / 2 + 7, y: y - 43, width: geo.cw - 14, height: 86, rx: 22, fill: n === LAST ? "#B8475F" : TILE_COLORS[n % TILE_COLORS.length] }));
     svg.append(g);
     labels.append(s("text", { x: x - geo.cw / 2 + 28, y: y - 14, class: "sl-num" }, n === LAST ? "🏁" : String(n)));
     if (n === LAST) labels.append(s("text", { x, y: y + 32, class: "sl-small" }, "Finish"));

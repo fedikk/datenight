@@ -6,6 +6,8 @@ import {
   listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove, addWin
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel, fitBox } from "./ui.js";
+import { icon } from "./icons.js";
+import { GAMES } from "../data/games.js";
 import { onBecomesTrue, celebrate } from "./fx.js";
 import { mascotMoment } from "./couple.js";
 import { winnerOf } from "./records-logic.js";
@@ -191,7 +193,7 @@ function renderMemory() {
     const up = card.matched || flipped.includes(i);
     const btn = el("button", {
       className: "memory-card" + (up ? " up" : "") + (card.matched ? " matched" : ""),
-      textContent: up ? card.pairId : "🐼",
+      textContent: up ? card.pairId : "",
       disabled: up || s.done || s.turn !== me() || flipped.length >= 2
     });
     btn.addEventListener("click", () => flipCard(i));
@@ -267,6 +269,12 @@ function renderC4() {
 }
 
 // ---------- Wiring ----------
+
+// Picker polaroids get the same drawn icon and tint as the hub.
+for (const card of document.querySelectorAll("#arcade-picker [data-arcade]")) {
+  const game = GAMES.find(g => g.id === card.dataset.arcade);
+  card.querySelector(".game-emoji").replaceWith(el("span", { className: `photo tint-${game.tint}` }, [icon(game.id, "ico ico-lg")]));
+}
 
 document.querySelectorAll("[data-arcade]").forEach(btn =>
   btn.addEventListener("click", () => pickGame(btn.dataset.arcade)));

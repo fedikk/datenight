@@ -3,97 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FF85B3">
-  <title>DateNight 🐼</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <meta name="theme-color" content="#F4ECE1">
+  <title>DateNight</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.6-9.3-9.4C1.4 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 7.1C19.5 16.4 12 21 12 21z' fill='%23B8475F'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="bg-floaters" aria-hidden="true"></div>
-
-  <button id="peek-panda" aria-label="Boop the panda">
-    <span class="peek-bubble"></span>
-    <svg viewBox="0 0 100 70" width="86" height="60" aria-hidden="true">
-      <circle cx="22" cy="20" r="13" fill="#2D2D2D"/>
-      <circle cx="78" cy="20" r="13" fill="#2D2D2D"/>
-      <circle cx="22" cy="20" r="6" fill="#FF85B3"/>
-      <circle cx="78" cy="20" r="6" fill="#FF85B3"/>
-      <ellipse cx="50" cy="50" rx="40" ry="34" fill="#fff" stroke="#2D2D2D" stroke-width="3"/>
-      <ellipse cx="35" cy="45" rx="10" ry="12" fill="#2D2D2D" transform="rotate(-25 35 45)"/>
-      <ellipse cx="65" cy="45" rx="10" ry="12" fill="#2D2D2D" transform="rotate(25 65 45)"/>
-      <circle class="peek-eye" cx="37" cy="44" r="4" fill="#fff"/>
-      <circle class="peek-eye" cx="63" cy="44" r="4" fill="#fff"/>
-      <ellipse cx="50" cy="58" rx="5" ry="3.5" fill="#2D2D2D"/>
-      <ellipse cx="24" cy="60" rx="6" ry="3.5" fill="#FFD6E8"/>
-      <ellipse cx="76" cy="60" rx="6" ry="3.5" fill="#FFD6E8"/>
-      <ellipse cx="18" cy="68" rx="12" ry="8" fill="#2D2D2D"/>
-      <ellipse cx="82" cy="68" rx="12" ry="8" fill="#2D2D2D"/>
-    </svg>
-  </button>
-
   <div class="screen active" id="screen-home">
-    <div id="panda-mascot"></div>
-    <h1 class="title">DateNight 🐼</h1>
-    <p class="subtitle">Games for two cuties 💕</p>
-    <div class="card lobby-card">
-      <label for="input-name">Your name</label>
-      <input id="input-name" class="input-field" maxlength="16" placeholder="e.g. Fedi" autocomplete="off">
-      <button id="btn-create" class="btn-primary">Create Room 💕</button>
-      <div class="separator">— or —</div>
-      <input id="input-code" class="input-field code-input" maxlength="4" inputmode="numeric" placeholder="4-digit code" autocomplete="off">
-      <button id="btn-join" class="btn-primary">Join Room 🎮</button>
-      <p id="error-msg" class="error-msg"></p>
+    <div class="cover">
+      <div id="panda-mascot"></div>
+      <h1 class="cover-title">DateNight</h1>
+      <p class="hand rose cover-sub">a little world for two</p>
+      <div class="paper lobby-card">
+        <label for="input-name">Your name</label>
+        <input id="input-name" class="input-field" maxlength="16" placeholder="e.g. gaga" autocomplete="off">
+        <button id="btn-create" class="btn-primary">Start a new evening</button>
+        <div class="separator"><span>or join your partner</span></div>
+        <input id="input-code" class="input-field code-input" maxlength="4" inputmode="numeric" placeholder="4-digit code" autocomplete="off" aria-label="Room code">
+        <button id="btn-join" class="btn-secondary">Join with code</button>
+        <p id="error-msg" class="error-msg"></p>
+      </div>
     </div>
   </div>
 
   <div class="screen" id="screen-waiting">
-    <h2>Your room code</h2>
-    <div id="room-code-display" class="room-code">----</div>
-    <p>Share this code with your partner 💕</p>
-    <p class="waiting-line"><span class="spin">🐼</span> Waiting for them to join…</p>
+    <div class="paper waiting-card">
+      <p class="hand muted-hand">your room code</p>
+      <div id="room-code-display" class="room-code">----</div>
+      <p class="muted">Send it to your partner, it's all they need.</p>
+      <p class="waiting-line"><span class="dot-pulse" aria-hidden="true"></span>Waiting for them to join…</p>
+    </div>
   </div>
+
   <div class="screen" id="screen-hub">
     <header class="hub-header">
       <div class="hub-brand">
-        <span class="hub-logo">DateNight 🐼</span>
         <span id="hub-greeting" class="hub-names"></span>
+        <span class="hand rose since">since 19.12.2019</span>
       </div>
-      <div id="hub-actions" class="hub-actions"></div>
+      <div id="hub-actions" class="hub-actions">
+        <button id="btn-signout" class="icon-btn" aria-label="Leave room">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4 M10 16l-4-4 4-4 M6 12h10"></path></svg>
+        </button>
+      </div>
     </header>
 
-    <section class="story-card card">
-      <div id="story-couple" class="story-couple"></div>
-      <div class="story-text">
-        <p class="story-label">Together since <strong>19.12.2019</strong> 💞</p>
-        <div class="love-counter">
-          <div class="ring-unit ring-days"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" id="ring-days" cx="50" cy="50" r="44"/></svg><b id="lc-days">0</b><span>days</span></div>
-          <div class="ring-unit ring-hours"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" id="ring-hours" cx="50" cy="50" r="44"/></svg><b id="lc-hours">00</b><span>hours</span></div>
-          <div class="ring-unit ring-minutes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" id="ring-minutes" cx="50" cy="50" r="44"/></svg><b id="lc-minutes">00</b><span>min</span></div>
-          <div class="ring-unit ring-seconds"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" id="ring-seconds" cx="50" cy="50" r="44"/></svg><b id="lc-seconds">00</b><span>sec</span></div>
+    <div class="hub-body">
+      <aside class="journal-page paper">
+        <span class="hand muted-hand">today is</span>
+        <span class="day-big">Day <span id="lc-days">0</span></span>
+        <span class="hand rose of-us">of us</span>
+        <svg class="scribble" viewBox="0 0 230 14" aria-hidden="true"><path d="M2 9 C 40 2, 80 13, 120 7 S 200 3, 228 8"></path></svg>
+        <span class="clock-line"><span id="lc-hours">00</span> hours · <span id="lc-minutes">00</span> minutes · <span id="lc-seconds">00</span> seconds</span>
+        <div class="anniv-line">
+          <span id="story-next" class="anniv-title"></span>
+          <span id="story-countdown" class="hand rose"></span>
         </div>
-        <p id="story-next" class="story-next"></p>
-      </div>
-    </section>
-    <div id="story-banner" class="story-banner hidden"></div>
+        <div id="story-banner" class="story-banner hidden"></div>
+        <button id="sticky-note" class="sticky"></button>
+        <div class="page-foot">
+          <div id="story-couple" class="story-couple"></div>
+          <span class="hand muted-hand">both here tonight</span>
+        </div>
+      </aside>
 
-    <div class="menu-head">
-      <h2>Game night 🎮</h2>
-      <button id="btn-surprise" class="btn-primary">🎲 Surprise us!</button>
+      <section class="hub-games">
+        <h2 id="featured-title" class="section-title">Continue where we left off</h2>
+        <div id="featured" class="featured"></div>
+        <div class="games-head">
+          <h2 class="section-title">Our games</h2>
+          <span id="win-tally" class="muted"></span>
+        </div>
+        <div id="game-menu" class="game-menu"></div>
+      </section>
     </div>
-    <div id="game-menu" class="game-menu"></div>
-
-    <footer class="hub-footer">
-      <span class="muted">Room code: <strong id="hub-room-code"></strong></span>
-      <button id="btn-signout" class="btn-secondary">Leave room 🚪</button>
-    </footer>
+    <p class="room-line">room <strong id="hub-room-code"></strong></p>
   </div>
+
   <div class="screen" id="screen-quiz">
     <div class="game-topbar">
-      <button class="btn-secondary back-btn">🏠 Hub</button>
-      <h2>Couple Quiz 🎯</h2>
+      <button class="btn-ghost back-btn">← Hub</button>
+      <h2>Couple Quiz</h2>
       <span></span>
     </div>
     <div id="quiz-scores" class="scorebar">
@@ -101,10 +94,10 @@
       <span id="quiz-turn" class="turn-label"></span>
     </div>
     <div id="quiz-board"></div>
-    <div id="quiz-final" class="card final-card hidden"></div>
+    <div id="quiz-final" class="paper final-card hidden"></div>
 
     <div id="quiz-modal" class="modal hidden">
-      <div class="card modal-content">
+      <div class="paper modal-content">
         <p id="quiz-category-label" class="modal-tag"></p>
         <p id="quiz-question-text" class="modal-question"></p>
 
@@ -112,7 +105,7 @@
           <p id="quiz-hint" class="muted"></p>
           <div id="quiz-text-input" class="answer-input">
             <textarea id="my-answer" class="input-field" rows="2" maxlength="140" placeholder="Your secret answer…"></textarea>
-            <button id="btn-reveal-ready" class="btn-primary">Lock it in 🔒</button>
+            <button id="btn-reveal-ready" class="btn-primary">Lock it in</button>
           </div>
           <div id="quiz-who-input" class="who-buttons">
             <button id="who-p1" class="btn-who"></button>
@@ -125,18 +118,19 @@
           </div>
           <p id="quiz-verdict" class="verdict hidden"></p>
           <div id="quiz-judge" class="modal-actions hidden">
-            <button id="btn-match" class="btn-primary">We match! 💕</button>
-            <button id="btn-nomatch" class="btn-secondary">Not quite 🙈</button>
+            <button id="btn-match" class="btn-primary">We match</button>
+            <button id="btn-nomatch" class="btn-secondary">Not quite</button>
           </div>
-          <button id="btn-quiz-next" class="btn-primary hidden">Next 🐼</button>
+          <button id="btn-quiz-next" class="btn-primary hidden">Next question</button>
         </div>
       </div>
     </div>
   </div>
+
   <div class="screen" id="screen-draw">
     <div class="game-topbar">
-      <button class="btn-secondary back-btn">🏠 Hub</button>
-      <h2>Draw &amp; Guess 🎨</h2>
+      <button class="btn-ghost back-btn">← Hub</button>
+      <h2>Draw &amp; Guess</h2>
       <span></span>
     </div>
     <div class="scorebar">
@@ -152,48 +146,33 @@
       <div id="draw-tools" class="draw-tools">
         <div id="color-swatches" class="swatches"></div>
         <label class="brush-label">Brush <input type="range" id="brush-size" min="2" max="24" value="6"></label>
-        <button id="btn-clear-canvas" class="btn-secondary">Clear 🗑️</button>
+        <button id="btn-clear-canvas" class="btn-secondary">Clear</button>
       </div>
       <form id="guess-area" class="guess-area">
-        <input id="guess-input" class="input-field" placeholder="Type your guess…" autocomplete="off" maxlength="40">
-        <button class="btn-primary" type="submit">Guess 🐼</button>
+        <input id="guess-input" class="input-field" placeholder="Type your guess…" autocomplete="off" maxlength="40" aria-label="Your guess">
+        <button class="btn-primary" type="submit">Guess</button>
       </form>
       <ul id="guess-feed" class="guess-feed"></ul>
     </div>
-    <div id="draw-final" class="card final-card hidden"></div>
+    <div id="draw-final" class="paper final-card hidden"></div>
     <div id="draw-result" class="draw-result hidden"></div>
   </div>
+
   <div class="screen" id="screen-arcade">
     <div class="game-topbar">
-      <button class="btn-secondary back-btn">🏠 Hub</button>
-      <h2>Mini Arcade 🕹️</h2>
+      <button class="btn-ghost back-btn">← Hub</button>
+      <h2>Mini Arcade</h2>
       <span></span>
     </div>
-    <div id="arcade-picker" class="hub-grid">
-      <button class="card game-card" data-arcade="ttt">
-        <span class="game-emoji">🐼</span><strong>Tic-tac-toe</strong><span>Pandas vs hearts, best of 3</span>
-      </button>
-      <button class="card game-card" data-arcade="memory">
-        <span class="game-emoji">🃏</span><strong>Memory Cards</strong><span>Take turns finding the pairs</span>
-      </button>
-      <button class="card game-card" data-arcade="c4">
-        <span class="game-emoji">💕</span><strong>Connect 4</strong><span>Line up four in a row</span>
-      </button>
-      <button class="card game-card" data-arcade="quoridor">
-        <span class="game-emoji">🧱</span><strong>Quoridor</strong><span>Race to the other side, wall your partner in</span>
-      </button>
-      <button class="card game-card" data-arcade="dots">
-        <span class="game-emoji">✏️</span><strong>Dots &amp; Boxes</strong><span>Close a box, play again</span>
-      </button>
-      <button class="card game-card" data-arcade="battleship">
-        <span class="game-emoji">🚢</span><strong>Battleship</strong><span>Hide your fleet, sink theirs</span>
-      </button>
-      <button class="card game-card" data-arcade="guesswho">
-        <span class="game-emoji">🕵️</span><strong>Guess Who?</strong><span>42 cartoon people, one secret</span>
-      </button>
-      <button class="card game-card" data-arcade="ladders">
-        <span class="game-emoji">🐍</span><strong>Snakes &amp; Ladders</strong><span>Roll, climb, slide… and love squares 💕</span>
-      </button>
+    <div id="arcade-picker" class="picker-grid">
+      <button class="polaroid game-card" data-arcade="ttt"><span class="game-emoji"></span><strong>Tic-tac-toe</strong><span>best of three</span></button>
+      <button class="polaroid game-card" data-arcade="memory"><span class="game-emoji"></span><strong>Memory</strong><span>find the pairs</span></button>
+      <button class="polaroid game-card" data-arcade="c4"><span class="game-emoji"></span><strong>Connect 4</strong><span>four in a row</span></button>
+      <button class="polaroid game-card" data-arcade="quoridor"><span class="game-emoji"></span><strong>Quoridor</strong><span>race &amp; wall</span></button>
+      <button class="polaroid game-card" data-arcade="dots"><span class="game-emoji"></span><strong>Dots &amp; Boxes</strong><span>close a box</span></button>
+      <button class="polaroid game-card" data-arcade="battleship"><span class="game-emoji"></span><strong>Battleship</strong><span>sink the fleet</span></button>
+      <button class="polaroid game-card" data-arcade="guesswho"><span class="game-emoji"></span><strong>Guess Who?</strong><span>one secret</span></button>
+      <button class="polaroid game-card" data-arcade="ladders"><span class="game-emoji"></span><strong>Snakes &amp; Ladders</strong><span>roll &amp; climb</span></button>
     </div>
     <div id="arcade-game" class="arcade-game hidden">
       <div class="scorebar">
@@ -203,8 +182,8 @@
       </div>
       <div id="arcade-board"></div>
       <div class="modal-actions">
-        <button id="btn-arcade-again" class="btn-primary hidden">Rematch 🔁</button>
-        <button id="btn-arcade-games" class="btn-secondary">🕹️ Other games</button>
+        <button id="btn-arcade-again" class="btn-primary hidden">Rematch</button>
+        <button id="btn-arcade-games" class="btn-secondary">Other games</button>
       </div>
     </div>
   </div>

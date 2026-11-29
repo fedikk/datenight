@@ -1,6 +1,7 @@
 import { sendReaction, listenReactions, sendNote, listenNote, clearNote, serverNow } from "./firebase.js";
 import { nameKey } from "./story-logic.js";
 import { $, el, playerLabel } from "./ui.js";
+import { icon } from "./icons.js";
 
 const EMOJIS = ["💋", "❤️", "😂", "😤", "🐼", "🔥", "🥺", "👏"];
 const FRESH_MS = 6000;
@@ -28,7 +29,7 @@ export function initSocial(roomCode) {
 // ---------- Reactions ----------
 
 function buildReactionBar(roomCode) {
-  const toggle = el("button", { className: "react-toggle", ariaLabel: "Send a reaction", textContent: "💞" });
+  const toggle = el("button", { className: "react-toggle", ariaLabel: "Send a reaction" }, [icon("heart")]);
   const row = el("div", { className: "react-row" }, EMOJIS.map(emoji => {
     const b = el("button", { className: "react-btn", textContent: emoji });
     b.addEventListener("click", () => sendReaction(roomCode, window.APP.playerId, emoji));
@@ -54,24 +55,24 @@ function flyReaction(emoji, from) {
 // ---------- Love notes (kept in the couple area, so they wait until the partner comes back) ----------
 
 function initNotes() {
-  const btn = el("button", { className: "btn-secondary note-btn", textContent: "💌 Note" });
+  const btn = el("button", { className: "icon-btn note-btn", ariaLabel: "Write a love note" }, [icon("mail")]);
   btn.addEventListener("click", openComposer);
-  $("hub-actions").append(btn);
+  $("hub-actions").prepend(btn);
   listenNote(nameKey(window.APP.playerName), note => {
     document.querySelector(".note-popup")?.remove();
     if (note) showNote(note);
   });
 }
 
-function openComposer() {
+export function openComposer() {
   const partner = window.APP.partnerName;
   const text = el("textarea", { className: "input-field", rows: 4, maxLength: 280, placeholder: `Something sweet for ${partner}…` });
-  const send = el("button", { className: "btn-primary", textContent: "Send 💌" });
+  const send = el("button", { className: "btn-primary", textContent: "Send" });
   const cancel = el("button", { className: "btn-secondary", textContent: "Cancel" });
   const status = el("p", { className: "muted" });
   const modal = el("div", { className: "modal note-modal" }, [
     el("div", { className: "card modal-content" }, [
-      el("p", { className: "modal-tag", textContent: `💌 A love note for ${partner}` }),
+      el("p", { className: "modal-tag", textContent: `A note for ${partner}` }),
       el("p", { className: "muted", textContent: "It pops up when they open DateNight, even next week." }),
       text, status,
       el("div", { className: "modal-actions" }, [send, cancel])
@@ -83,7 +84,7 @@ function openComposer() {
     if (!t) return;
     send.disabled = true;
     await sendNote(nameKey(partner), { from: window.APP.playerName, text: t });
-    status.textContent = "Sent! 🐼💕";
+    status.textContent = "Sent.";
     setTimeout(() => modal.remove(), 900);
   });
   document.body.append(modal);
@@ -91,10 +92,10 @@ function openComposer() {
 }
 
 function showNote(note) {
-  const ok = el("button", { className: "btn-primary", textContent: "❤️ Love it" });
+  const ok = el("button", { className: "btn-primary", textContent: "Love it" });
   const popup = el("div", { className: "modal note-popup" }, [
     el("div", { className: "card modal-content note-card" }, [
-      el("div", { className: "note-envelope", textContent: "💌" }),
+      el("div", { className: "note-envelope" }, [icon("mail")]),
       el("p", { className: "modal-tag", textContent: `A note from ${note.from}` }),
       el("p", { className: "note-text", textContent: note.text }),
       ok

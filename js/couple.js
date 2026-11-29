@@ -13,7 +13,7 @@ function panda(side) {
   const g = s("g", { class: `pc-panda pc-${side}` });
   const add = (tag, attrs) => g.append(s(tag, attrs));
   add("ellipse", { cx: 50, cy: 112, rx: 30, ry: 24, fill: "#fff", stroke: INK, "stroke-width": 3 });
-  add("ellipse", { cx: 50, cy: 120, rx: 15, ry: 11, fill: "#FFE3F0" });
+  add("ellipse", { cx: 50, cy: 120, rx: 15, ry: 11, fill: "#F6E2E6" });
   g.append(s("g", { class: "pc-arm pc-arm-out" }, [s("ellipse", { cx: side === "left" ? 22 : 78, cy: 106, rx: 9, ry: 15, fill: INK })]));
   add("ellipse", { cx: side === "left" ? 76 : 24, cy: 108, rx: 9, ry: 14, fill: INK });
   const head = s("g", { class: "pc-head" });
@@ -33,16 +33,16 @@ function panda(side) {
   h("ellipse", { cx: 50, cy: 66, rx: 4.5, ry: 3.2, fill: INK });
   h("path", { class: "pc-smile", d: "M43 72 Q50 79 57 72", stroke: INK, "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" });
   h("path", { class: "pc-frown", d: "M44 77 Q50 71 56 77", stroke: INK, "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" });
-  h("ellipse", { cx: 30, cy: 70, rx: 5, ry: 3, fill: "#FF9EC7", opacity: 0.7 });
-  h("ellipse", { cx: 70, cy: 70, rx: 5, ry: 3, fill: "#FF9EC7", opacity: 0.7 });
+  h("ellipse", { cx: 30, cy: 70, rx: 5, ry: 3, fill: "#EBCACB", opacity: 0.9 });
+  h("ellipse", { cx: 70, cy: 70, rx: 5, ry: 3, fill: "#EBCACB", opacity: 0.9 });
   if (side === "left") {
     head.append(s("g", { transform: "translate(72 26) rotate(20)" }, [
-      s("path", { d: "M0 0 L-12 -8 L-12 8 Z", fill: "#FF5FA2" }), s("path", { d: "M0 0 L12 -8 L12 8 Z", fill: "#FF5FA2" }),
-      s("circle", { r: 4, fill: "#E91E8C" })
+      s("path", { d: "M0 0 L-12 -8 L-12 8 Z", fill: "#B8475F" }), s("path", { d: "M0 0 L12 -8 L12 8 Z", fill: "#B8475F" }),
+      s("circle", { r: 4, fill: "#8E3346" })
     ]));
   } else {
-    h("path", { d: "M22 38 Q24 12 50 12 Q76 12 78 38 Z", fill: "#5C9DFF" });
-    h("rect", { x: 46, y: 32, width: 42, height: 7, rx: 3.5, fill: "#3D7BE0" });
+    h("path", { d: "M22 38 Q24 12 50 12 Q76 12 78 38 Z", fill: "#8BA888" });
+    h("rect", { x: 46, y: 32, width: 42, height: 7, rx: 3.5, fill: "#6F8C6C" });
     h("circle", { cx: 50, cy: 12, r: 3.5, fill: "#fff" });
   }
   g.append(head);
@@ -57,7 +57,7 @@ export function pandaCouple(className = "") {
   const right = panda("right");
   right.setAttribute("transform", "translate(110 0)");
   const heart = s("path", {
-    class: "pc-heart", d: "M110 54 C104 44 92 48 96 58 C98 64 110 70 110 70 C110 70 122 64 124 58 C128 48 116 44 110 54 Z", fill: "#FF5FA2"
+    class: "pc-heart", d: "M110 54 C104 44 92 48 96 58 C98 64 110 70 110 70 C110 70 122 64 124 58 C128 48 116 44 110 54 Z", fill: "#B8475F"
   });
   const zzz = s("text", { class: "pc-zzz", x: 186, y: 30 }, []);
   zzz.textContent = "z z Z";
