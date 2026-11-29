@@ -64,10 +64,13 @@ function render(s, ctx) {
 
   ctx.board.replaceChildren(el("div", { className: "bs-wrap" }, [
     el("p", { className: "bs-last", textContent: lastText }),
-    el("p", { className: "bs-title", textContent: `${ctx.partner}'s sea · ${shipsLeft} ship${shipsLeft === 1 ? "" : "s"} left` }),
-    fitBox(enemy, "big"),
-    el("p", { className: "bs-title", textContent: "Your fleet ⚓" }),
-    fitBox(myFleet)
+    el("div", { className: "bs-boards" }, [
+      el("div", { className: "bs-col big" }, [
+        el("p", { className: "bs-title", textContent: `${ctx.partner}'s sea · ${shipsLeft} ship${shipsLeft === 1 ? "" : "s"} left` }),
+        fitBox(enemy)
+      ]),
+      el("div", { className: "bs-col" }, [el("p", { className: "bs-title", textContent: "Your fleet ⚓" }), fitBox(myFleet)])
+    ])
   ]));
 }
 

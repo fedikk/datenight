@@ -108,7 +108,10 @@ function build(ctx) {
   const roll = el("button", { className: "btn-primary sl-roll", textContent: "Roll 🎲" });
   const msg = el("p", { className: "sl-msg" });
   const love = el("div", { className: "sl-lovecard card hidden" });
-  const root = el("div", { className: "sl-wrap" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love, fitBox(svg)]);
+  const root = el("div", { className: "sl-wrap" }, [
+    el("div", { className: "side-panel" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love]),
+    fitBox(svg)
+  ]);
   roll.addEventListener("click", () => {
     if (animating) return;
     roll.disabled = true;

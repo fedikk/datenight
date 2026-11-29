@@ -70,7 +70,7 @@ function render(s, ctx) {
     textContent: `🧱 Walls left: you ${left[me] ?? 0} · ${ctx.partner} ${left[me === "p1" ? "p2" : "p1"] ?? 0}`
   });
 
-  const children = [modes, info, fitBox(board)];
+  const panel = [modes, info];
   if (ghost) {
     const ok = wallValid(s, ghost);
     const confirm = el("button", { className: "btn-primary", textContent: "Place wall ✅", disabled: !ok });
@@ -82,12 +82,12 @@ function render(s, ctx) {
     });
     const cancel = el("button", { className: "btn-secondary", textContent: "Cancel" });
     cancel.addEventListener("click", () => { ghost = null; ctx.rerender(); });
-    children.push(el("div", { className: "modal-actions" }, [confirm, cancel]));
-    if (!ok) children.push(el("p", { className: "muted", textContent: "Can't go there: walls can't overlap or trap anyone 🙅" }));
+    panel.push(el("div", { className: "modal-actions" }, [confirm, cancel]));
+    if (!ok) panel.push(el("p", { className: "muted", textContent: "Can't go there: walls can't overlap or trap anyone 🙅" }));
   } else if (myTurn && mode !== "move") {
-    children.push(el("p", { className: "muted", textContent: "Tap a square: the wall goes along its edge" }));
+    panel.push(el("p", { className: "muted", textContent: "Tap a square: the wall goes along its edge" }));
   }
-  ctx.board.replaceChildren(el("div", { className: "q-wrap" }, children));
+  ctx.board.replaceChildren(el("div", { className: "q-wrap" }, [el("div", { className: "side-panel" }, panel), fitBox(board)]));
 }
 
 function modeButton(value, label, ctx, enabled) {

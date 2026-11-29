@@ -624,3 +624,41 @@ body:has(#screen-quiz.active, #screen-draw.active, #screen-arcade.active) #peek-
 .quiz-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .quiz-tile::before { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quiz-tile::before { flex-shrink: 0; line-height: 1.2; }
+
+/* ---------- One content width for every game ---------- */
+.game-topbar, .scorebar, #quiz-board, .draw-play, #arcade-game { max-width: 1000px; }
+.side-panel { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.bs-boards { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.bs-col { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bs-col.big { flex-grow: 1.8; }
+.bs-wrap, .q-wrap, .sl-wrap { flex-direction: column; }
+
+/* ---------- Wide screens: controls on the left, board on the right ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .q-wrap, .sl-wrap { flex-direction: row; align-items: stretch; gap: 24px; }
+  .q-wrap > .side-panel, .sl-wrap > .side-panel {
+    flex: 0 0 280px; justify-content: center;
+  }
+  .q-modes { flex-direction: column; width: 100%; }
+  .q-modes .q-mode { width: 100%; }
+  .sl-controls { flex-direction: column; }
+  .sl-dice { width: 96px; height: 96px; font-size: 4.4rem; }
+  .sl-lovecard { width: 100%; }
+
+  .bs-boards { flex-direction: row; gap: 28px; }
+  .bs-col { flex: 1 1 0; }
+  .bs-col.big { flex-grow: 1.6; }
+
+  .fit-screen .gw-wrap {
+    display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto auto 1fr; column-gap: 24px; row-gap: 10px;
+  }
+  .fit-screen .gw-top { grid-column: 1; grid-row: 1; grid-template-columns: 1fr; justify-items: center; }
+  .fit-screen .gw-hint { grid-column: 1; grid-row: 2; }
+  .fit-screen .gw-grid { grid-column: 2; grid-row: 1 / -1; height: 100%; }
+  .fit-screen .gw-secret-card .gw-card.small { width: 110px; }
+  .fit-screen .gw-secret .muted { font-size: 0.85rem; }
+  .fit-screen .gw-panel { width: 100%; }
+  .fit-screen .gw-ask { flex-direction: column; }
+  .fit-screen .gw-incoming .modal-actions { justify-content: center; }
+}
+.bs-col:not(.big) .bs-grid { width: min(100cqw, 100cqh, 300px); }
