@@ -155,3 +155,42 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 .quiz-tile:not(:disabled):hover { background: var(--pink-mid); color: #fff; transform: scale(1.05); }
 .quiz-tile:disabled:not(.answered) { cursor: not-allowed; opacity: 0.75; }
 .quiz-tile.answered { background: #ececec; border-color: #ddd; color: #bbb; cursor: default; }
+
+/* ---------- Draw & Guess ---------- */
+.draw-play { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 640px; }
+.draw-play.hidden { display: none; }
+.draw-role { margin: 0; font-weight: 800; }
+.draw-word {
+  margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--pink-dark); letter-spacing: 0.05em; min-height: 1.6em;
+}
+.timer { font-weight: 800; font-size: 1.2rem; min-width: 3.5em; text-align: center; }
+.timer.urgent { color: #d32f2f; }
+#draw-canvas {
+  width: 100%; max-width: 600px; height: auto; aspect-ratio: 3 / 2;
+  border: 3px solid var(--pink-mid); border-radius: 14px; background: #fff;
+  touch-action: none; cursor: default;
+}
+#draw-canvas.can-draw { cursor: crosshair; }
+.draw-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.draw-tools.hidden { display: none; }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.color-swatch {
+  width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; cursor: pointer;
+  box-shadow: 0 0 0 2px var(--pink-light);
+}
+.color-swatch.active { box-shadow: 0 0 0 3px var(--pink-dark); }
+.brush-label { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.brush-label input { accent-color: var(--pink-dark); }
+.guess-area { display: flex; gap: 8px; width: 100%; }
+.guess-area.hidden { display: none; }
+.guess-feed { list-style: none; padding: 0; margin: 0; width: 100%; text-align: center; color: #8a6a7a; }
+.guess-feed li { padding: 2px 0; }
+.draw-result {
+  position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 60;
+  background: linear-gradient(90deg, var(--pink-dark), var(--pink-mid), var(--pink-dark));
+  background-size: 200% 100%; animation: shimmer 1.5s linear infinite;
+  color: #fff; font-size: 1.5rem; font-weight: 800; text-align: center;
+  padding: 20px 36px; border-radius: 20px; box-shadow: 0 8px 30px rgba(233, 30, 140, 0.35);
+  max-width: calc(100vw - 32px);
+}
+@keyframes shimmer { from { background-position: 0% 0; } to { background-position: 200% 0; } }

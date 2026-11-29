@@ -110,3 +110,48 @@ export function updateQuiz(roomCode, patch) {
 export function setRevealReady(roomCode, playerId, answer) {
   return set(roomRef(roomCode, `quiz/revealReady/${playerId}`), { ready: true, answer });
 }
+
+// ---------- Draw & Guess ----------
+// The secret word is never written while a round is running; the drawer's client checks guesses.
+
+export async function getDrawState(roomCode) {
+  return (await get(roomRef(roomCode, "draw"))).val();
+}
+
+export async function initDrawState(roomCode, roundMs) {
+  await remove(roomRef(roomCode, "drawPaths"));
+  await set(roomRef(roomCode, "draw"), {
+    round: 1, drawer: "p1", timerEnd: Date.now() + roundMs,
+    result: null, revealedWord: null, finished: false, scores: { p1: 0, p2: 0 }
+  });
+}
+
+export function listenDrawState(roomCode, cb) {
+  return onValue(roomRef(roomCode, "draw"), snap => cb(snap.val()));
+}
+
+export function updateDraw(roomCode, patch) {
+  return update(roomRef(roomCode, "draw"), patch);
+}
+
+export function newStroke(roomCode, stroke) {
+  const r = push(roomRef(roomCode, "drawPaths"));
+  set(r, stroke);
+  return r.key;
+}
+
+export function updateStrokePoints(roomCode, key, points) {
+  return set(roomRef(roomCode, `drawPaths/${key}/points`), points);
+}
+
+export function listenStrokes(roomCode, cb) {
+  return onValue(roomRef(roomCode, "drawPaths"), snap => cb(snap.val() || {}));
+}
+
+export function clearStrokes(roomCode) {
+  return remove(roomRef(roomCode, "drawPaths"));
+}
+
+export function submitGuess(roomCode, playerId, text) {
+  return push(roomRef(roomCode, "draw/guesses"), { by: playerId, text });
+}

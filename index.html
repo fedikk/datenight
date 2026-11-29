@@ -76,7 +76,36 @@
       </div>
     </div>
   </div>
-  <div class="screen" id="screen-draw"><h1>Draw</h1></div>
+  <div class="screen" id="screen-draw">
+    <div class="game-topbar">
+      <button class="btn-secondary back-btn">🏠 Hub</button>
+      <h2>Draw &amp; Guess 🎨</h2>
+      <span></span>
+    </div>
+    <div class="scorebar">
+      <span id="draw-score-p1" class="score-pill"></span>
+      <span id="draw-round" class="turn-label"></span>
+      <span id="draw-timer" class="timer">1:00</span>
+      <span id="draw-score-p2" class="score-pill"></span>
+    </div>
+    <div id="draw-play" class="draw-play">
+      <p id="draw-role" class="draw-role"></p>
+      <p id="draw-word" class="draw-word"></p>
+      <canvas id="draw-canvas" width="600" height="400"></canvas>
+      <div id="draw-tools" class="draw-tools">
+        <div id="color-swatches" class="swatches"></div>
+        <label class="brush-label">Brush <input type="range" id="brush-size" min="2" max="24" value="6"></label>
+        <button id="btn-clear-canvas" class="btn-secondary">Clear 🗑️</button>
+      </div>
+      <form id="guess-area" class="guess-area">
+        <input id="guess-input" class="input-field" placeholder="Type your guess…" autocomplete="off" maxlength="40">
+        <button class="btn-primary" type="submit">Guess 🐼</button>
+      </form>
+      <ul id="guess-feed" class="guess-feed"></ul>
+    </div>
+    <div id="draw-final" class="card final-card hidden"></div>
+    <div id="draw-result" class="draw-result hidden"></div>
+  </div>
   <div class="screen" id="screen-arcade"><h1>Arcade</h1></div>
 
   <script type="module" src="js/app.js"></script>
