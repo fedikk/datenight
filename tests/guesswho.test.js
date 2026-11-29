@@ -3,9 +3,9 @@ import { CHARACTERS } from '../data/characters.js'
 import { freshGuessWho, ask, answer, guess, toggleDown } from '../js/guesswho-logic.js'
 
 // 24 characters, every trait well spread so yes/no questions are useful
-assert.equal(CHARACTERS.length, 40, '40 characters')
-assert.equal(new Set(CHARACTERS.map(c => c.id)).size, 40, 'unique ids')
-assert.equal(new Set(CHARACTERS.map(c => c.name)).size, 40, 'unique names')
+assert.equal(CHARACTERS.length, 42, '42 characters')
+assert.equal(new Set(CHARACTERS.map(c => c.id)).size, 42, 'unique ids')
+assert.equal(new Set(CHARACTERS.map(c => c.name)).size, 42, 'unique names')
 // cartoon people: classic Guess Who traits, each yes/no question splits the board usefully
 const count = key => CHARACTERS.reduce((m, c) => ({ ...m, [c[key]]: (m[c[key]] || 0) + 1 }), {})
 const holders = pred => CHARACTERS.filter(pred).length
@@ -23,7 +23,7 @@ assert.ok(Object.keys(colours).length >= 6, 'at least 6 hair colours')
 for (const [colour, n] of Object.entries(colours)) between(n, 3, 12, `hair colour ${colour}`)
 assert.ok(Object.keys(count('skin')).length >= 5, 'a range of skin tones')
 const looks = CHARACTERS.map(c => [c.skin, c.hairStyle, c.hairColor, c.glasses, c.hat, c.facialHair, c.earrings, c.freckles, c.shirt].join('|'))
-assert.equal(new Set(looks).size, 40, 'no two look the same')
+assert.equal(new Set(looks).size, 42, 'no two look the same')
 assert.ok(CHARACTERS.every(c => !('animal' in c)), 'people, not animals')
 
 // secrets

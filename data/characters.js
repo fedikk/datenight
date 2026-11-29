@@ -49,7 +49,9 @@ const PEOPLE = [
   ["Marco", 2, "short", "grey", 0, 1, "beard", 0, "red", 0],
   ["Hana", 1, "ponytail", "pink", 1, 0, "none", 0, "blue", 1],
   ["Jules", 4, "spiky", "red", 0, 0, "none", 1, "brown", 0],
-  ["Iris", 3, "long", "grey", 1, 1, "none", 0, "purple", 0]
+  ["Iris", 3, "long", "grey", 1, 1, "none", 0, "purple", 0],
+  ["Nora", 2, "bun", "grey", 1, 0, "none", 1, "green", 0],
+  ["Kenji", 1, "spiky", "pink", 0, 0, "moustache", 0, "purple", 0]
 ];
 
 export const CHARACTERS = PEOPLE.map(([name, skin, hairStyle, hairColor, glasses, hat, facialHair, earrings, shirt, freckles], i) => ({
