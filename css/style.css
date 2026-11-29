@@ -1,0 +1,83 @@
+:root {
+  --pink-dark: #E91E8C;
+  --pink-mid: #FF85B3;
+  --pink-light: #FFD6E8;
+  --pink-pale: #FFF0F7;
+  --panda-black: #2D2D2D;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--panda-black);
+  background-color: var(--pink-pale);
+  background-image: radial-gradient(var(--pink-light) 4px, transparent 5px),
+                    radial-gradient(var(--pink-light) 2.5px, transparent 3.5px);
+  background-size: 40px 40px, 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-align: center; }
+
+.hidden { display: none !important; }
+
+.screen { display: none; }
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  min-height: 100vh;
+}
+
+.btn-primary {
+  background: var(--pink-dark);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled { opacity: 0.5; cursor: default; filter: none; }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--pink-dark);
+  border: 2px solid var(--pink-mid);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+.btn-secondary:hover { background: var(--pink-light); }
+
+.card {
+  background: #fff;
+  border: 2px solid var(--pink-mid);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(233, 30, 140, 0.1);
+}
+
+.input-field {
+  background: var(--pink-pale);
+  border: 2px solid var(--pink-mid);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+}
+.input-field:focus { border-color: var(--pink-dark); }

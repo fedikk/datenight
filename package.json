@@ -1,0 +1,8 @@
+{
+  "name": "datenight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/quiz.test.js && node tests/draw.test.js && node tests/arcade.test.js"
+  }
+}
