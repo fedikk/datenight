@@ -61,7 +61,7 @@ async function onJoin() {
     enterRoom(code, playerId, name);
   } catch (e) {
     showError(e.message === "Room not found" ? "No room with that code 😢"
-      : e.message === "Room is full" ? "That room already has two players"
+      : e.message === "Room is full" ? "That room already has two players. Coming back? Use the exact same name."
       : "Couldn't join: " + e.message);
   } finally {
     $("btn-join").disabled = false;

@@ -131,10 +131,24 @@ function renderMemory() {
     grid.append(btn);
   });
   $("arcade-board").replaceChildren(grid);
+  if (flipped.length === 2) scheduleFlipBack(flipped);
+  else flipBackFor = null;
 }
 
-async function flipCard(i) {
-  const result = await arcadeMove(roomCode, "memory", cur => {
+// Both phones schedule it so the board can't freeze if the flipper's phone sleeps; the guard makes it run once.
+let flipBackFor = null;
+function scheduleFlipBack([a, b]) {
+  const key = `${a},${b}`;
+  if (flipBackFor === key) return;
+  flipBackFor = key;
+  setTimeout(() => arcadeMove(roomCode, "memory", cur => {
+    const f = cur.flipped || [];
+    return f.length === 2 && f[0] === a && f[1] === b ? { ...cur, flipped: [], turn: other(cur.turn) } : undefined;
+  }), MISMATCH_MS);
+}
+
+function flipCard(i) {
+  return arcadeMove(roomCode, "memory", cur => {
     const flipped = cur.flipped || [];
     const cards = Object.values(cur.cards);
     if (cur.done || cur.turn !== me() || flipped.length >= 2 || flipped.includes(i) || cards[i].matched) return undefined;
@@ -148,12 +162,6 @@ async function flipCard(i) {
       done: updated.every(c => c.matched)
     };
   });
-  const after = result.snapshot.val();
-  if (result.committed && (after.flipped || []).length === 2) {
-    setTimeout(() => arcadeMove(roomCode, "memory", cur =>
-      (cur.flipped || []).length === 2 ? { ...cur, flipped: [], turn: other(cur.turn) } : undefined
-    ), MISMATCH_MS);
-  }
 }
 
 // ---------- Connect 4 ----------

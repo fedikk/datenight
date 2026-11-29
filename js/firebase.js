@@ -13,12 +13,27 @@ export const db = app ? getDatabase(app) : null;
 const roomRef = (roomCode, path = "") => ref(db, `rooms/${roomCode}${path ? "/" + path : ""}`);
 const partnerOf = id => (id === "p1" ? "p2" : "p1");
 
+// Phone clocks drift; timers compare against the server's clock instead.
+let serverOffset = 0;
+if (db) onValue(ref(db, ".info/serverTimeOffset"), snap => { serverOffset = snap.val() || 0; });
+export const serverNow = () => Date.now() + serverOffset;
+
 // ---------- Rooms ----------
 
-async function goOnline(roomCode, playerId) {
+let stopPresence = null;
+
+// The server fires onDisconnect once per dropped connection, so it is re-armed on every reconnect.
+function goOnline(roomCode, playerId) {
   const onlineRef = roomRef(roomCode, `players/${playerId}/online`);
-  await onDisconnect(onlineRef).set(false);
-  await set(onlineRef, true);
+  if (stopPresence) stopPresence();
+  return new Promise(resolve => {
+    stopPresence = onValue(ref(db, ".info/connected"), async snap => {
+      if (snap.val() !== true) return;
+      await onDisconnect(onlineRef).set(false);
+      await set(onlineRef, true);
+      resolve();
+    });
+  });
 }
 
 export async function createRoom(playerName) {
@@ -28,7 +43,7 @@ export async function createRoom(playerName) {
   } while ((await get(roomRef(code))).exists());
 
   await set(roomRef(code), {
-    created: Date.now(),
+    created: serverNow(),
     players: { p1: { name: playerName, score: 0, online: true } }
   });
   await goOnline(code, "p1");
@@ -38,7 +53,15 @@ export async function createRoom(playerName) {
 export async function joinRoom(roomCode, playerName) {
   const snap = await get(roomRef(roomCode));
   if (!snap.exists()) throw new Error("Room not found");
-  if (snap.val().players?.p2) throw new Error("Room is full");
+  const players = snap.val().players || {};
+  const wanted = playerName.trim().toLowerCase();
+  const comeback = ["p1", "p2"].find(id =>
+    players[id] && !players[id].online && players[id].name.trim().toLowerCase() === wanted);
+  if (comeback) {
+    await goOnline(roomCode, comeback);
+    return { playerId: comeback };
+  }
+  if (players.p2) throw new Error("Room is full");
   await set(roomRef(roomCode, "players/p2"), { name: playerName, score: 0, online: true });
   await goOnline(roomCode, "p2");
   return { playerId: "p2" };
@@ -62,7 +85,7 @@ export function watchPresence(roomCode, localId, cb) {
 
 export async function cleanStaleRooms() {
   const snap = await get(ref(db, "rooms"));
-  const cutoff = Date.now() - 86400000;
+  const cutoff = serverNow() - 86400000;
   const tasks = [];
   snap.forEach(child => {
     if ((child.val().created || 0) < cutoff) tasks.push(remove(child.ref));
@@ -121,7 +144,7 @@ export async function getDrawState(roomCode) {
 export async function initDrawState(roomCode, roundMs) {
   await remove(roomRef(roomCode, "drawPaths"));
   await set(roomRef(roomCode, "draw"), {
-    round: 1, drawer: "p1", timerEnd: Date.now() + roundMs,
+    gameId: serverNow(), round: 1, drawer: "p1", timerEnd: serverNow() + roundMs,
     result: null, revealedWord: null, finished: false, scores: { p1: 0, p2: 0 }
   });
 }

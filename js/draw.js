@@ -2,7 +2,7 @@ import { WORDS } from "../data/words.js";
 import { validateGuess, roundScores, TOTAL_ROUNDS, ROUND_MS } from "./draw-logic.js";
 import {
   getDrawState, initDrawState, listenDrawState, updateDraw, newStroke, updateStrokePoints,
-  listenStrokes, clearStrokes, submitGuess
+  listenStrokes, clearStrokes, submitGuess, serverNow
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
 
@@ -32,6 +32,18 @@ let flushTimer = null;
 const me = () => window.APP.playerId;
 const iDraw = () => state?.drawer === me();
 
+// Kept in this tab only, so a reload mid-round doesn't swap the word under the drawing.
+const WORD_KEY = "datenight-word";
+function savedWord(roundKey) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(WORD_KEY));
+    return saved?.roundKey === roundKey ? saved.word : null;
+  } catch { return null; }
+}
+function saveWord(roundKey, word) {
+  try { sessionStorage.setItem(WORD_KEY, JSON.stringify({ roundKey, word })); } catch {}
+}
+
 export async function startDraw(code) {
   stopDraw();
   roomCode = code;
@@ -56,9 +68,11 @@ function onState(s) {
   state = s;
   if (!s) return;
 
-  if (iDraw() && !s.result && wordRound !== s.round) {
-    currentWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-    wordRound = s.round;
+  const roundKey = `${roomCode}:${s.gameId}:${s.round}`;
+  if (iDraw() && !s.result && wordRound !== roundKey) {
+    currentWord = savedWord(roundKey) || WORDS[Math.floor(Math.random() * WORDS.length)];
+    saveWord(roundKey, currentWord);
+    wordRound = roundKey;
     seenGuesses.clear();
   }
 
@@ -70,7 +84,7 @@ function onState(s) {
         updateDraw(roomCode, {
           result: "correct",
           revealedWord: currentWord,
-          scores: roundScores(s.scores || { p1: 0, p2: 0 }, me(), s.timerEnd - Date.now())
+          scores: roundScores(s.scores || { p1: 0, p2: 0 }, me(), s.timerEnd - serverNow())
         });
         break;
       }
@@ -93,7 +107,7 @@ function scheduleAdvance(round) {
     }
     await clearStrokes(roomCode);
     await updateDraw(roomCode, {
-      round: round + 1, drawer: other(me()), timerEnd: Date.now() + ROUND_MS,
+      round: round + 1, drawer: other(me()), timerEnd: serverNow() + ROUND_MS,
       result: null, revealedWord: null, guesses: null
     });
   }, RESULT_PAUSE_MS);
@@ -101,7 +115,7 @@ function scheduleAdvance(round) {
 
 function onTick() {
   if (!state || state.finished) return;
-  const remaining = Math.max(0, state.timerEnd - Date.now());
+  const remaining = Math.max(0, state.timerEnd - serverNow());
   const secs = Math.ceil(remaining / 1000);
   $("draw-timer").textContent = state.result ? "⏸" : `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   $("draw-timer").classList.toggle("urgent", !state.result && secs <= 15);
