@@ -118,7 +118,7 @@ function build(ctx) {
     el("div", { className: "side-panel" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love]),
     box
   ]);
-  new ResizeObserver(() => reshape(box)).observe(box);
+  new ResizeObserver(() => requestAnimationFrame(() => reshape(box))).observe(box);
   roll.addEventListener("click", () => {
     if (animating) return;
     roll.disabled = true;

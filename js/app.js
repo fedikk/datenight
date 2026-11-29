@@ -7,6 +7,7 @@ import { initFloaters, initPeekPanda } from "./fx.js";
 import { startQuiz, stopQuiz } from "./quiz.js";
 import { startDraw, stopDraw } from "./draw.js";
 import { startArcade, stopArcade } from "./arcade.js";
+import { startHub } from "./hub.js";
 
 window.APP = { roomCode: null, playerId: null, playerName: null, partnerName: null };
 
@@ -114,10 +115,9 @@ document.addEventListener("room-ready", () => {
   $("hub-room-code").textContent = roomCode;
   listenCurrentGame(roomCode, goTo);
   watchPresence(roomCode, playerId, setBanner);
+  startHub(roomCode);
 });
 
-document.querySelectorAll("[data-game]").forEach(btn =>
-  btn.addEventListener("click", () => setCurrentGame(window.APP.roomCode, btn.dataset.game)));
 document.querySelectorAll(".back-btn").forEach(btn =>
   btn.addEventListener("click", () => setCurrentGame(window.APP.roomCode, null)));
 $("btn-signout").addEventListener("click", () => {

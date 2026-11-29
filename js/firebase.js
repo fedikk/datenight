@@ -205,3 +205,31 @@ export function listenArcade(roomCode, game, cb) {
 export function arcadeMove(roomCode, game, fn) {
   return runTransaction(roomRef(roomCode, `arcade/${game}`), current => (current ? fn(current) : undefined));
 }
+
+// ---------- Couple (permanent, outlives rooms) ----------
+
+const coupleRef = path => ref(db, `couple/${path}`);
+
+export function addWin(game, playerKey) {
+  return runTransaction(coupleRef(`record/${game}/${playerKey}`), n => (n || 0) + 1);
+}
+
+export function setBestSync(pct) {
+  return runTransaction(coupleRef("record/quiz/best"), best => (pct > (best || 0) ? pct : undefined));
+}
+
+export function listenRecords(cb) {
+  return onValue(coupleRef("record"), snap => cb(snap.val() || {}));
+}
+
+export function listenArcadeAll(roomCode, cb) {
+  return onValue(roomRef(roomCode, "arcade"), snap => cb(snap.val() || {}));
+}
+
+export function setSpin(roomCode, spin) {
+  return set(roomRef(roomCode, "spin"), spin);
+}
+
+export function listenSpin(roomCode, cb) {
+  return onValue(roomRef(roomCode, "spin"), snap => cb(snap.val()));
+}

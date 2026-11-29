@@ -74,22 +74,39 @@
     <p class="waiting-line"><span class="spin">🐼</span> Waiting for them to join…</p>
   </div>
   <div class="screen" id="screen-hub">
-    <h1 class="title">DateNight 🐼</h1>
-    <h2 id="hub-greeting"></h2>
-    <p class="muted">Pick a game. You'll both jump in together 💕</p>
-    <div class="hub-grid">
-      <button class="card game-card" data-game="quiz">
-        <span class="game-emoji">🎯</span><strong>Couple Quiz</strong><span>Couple questions: how in sync are you?</span>
-      </button>
-      <button class="card game-card" data-game="draw">
-        <span class="game-emoji">🎨</span><strong>Draw &amp; Guess</strong><span>One draws, one guesses, 60 seconds!</span>
-      </button>
-      <button class="card game-card" data-game="arcade">
-        <span class="game-emoji">🕹️</span><strong>Mini Arcade</strong><span>8 games: Snakes &amp; Ladders, Guess Who, Battleship…</span>
-      </button>
+    <header class="hub-header">
+      <div class="hub-brand">
+        <span class="hub-logo">DateNight 🐼</span>
+        <span id="hub-greeting" class="hub-names"></span>
+      </div>
+      <div id="hub-actions" class="hub-actions"></div>
+    </header>
+
+    <section class="story-card card">
+      <div id="story-couple" class="story-couple"></div>
+      <div class="story-text">
+        <p class="story-label">Together since <strong>19.12.2019</strong> 💞</p>
+        <div class="love-counter">
+          <div><b id="lc-days">0</b><span>days</span></div>
+          <div><b id="lc-hours">00</b><span>hours</span></div>
+          <div><b id="lc-minutes">00</b><span>min</span></div>
+          <div><b id="lc-seconds">00</b><span>sec</span></div>
+        </div>
+        <p id="story-next" class="story-next"></p>
+      </div>
+    </section>
+    <div id="story-banner" class="story-banner hidden"></div>
+
+    <div class="menu-head">
+      <h2>Game night 🎮</h2>
+      <button id="btn-surprise" class="btn-primary">🎲 Surprise us!</button>
     </div>
-    <p class="muted">Room code: <strong id="hub-room-code"></strong></p>
-    <button id="btn-signout" class="btn-secondary">Leave room 🚪</button>
+    <div id="game-menu" class="game-menu"></div>
+
+    <footer class="hub-footer">
+      <span class="muted">Room code: <strong id="hub-room-code"></strong></span>
+      <button id="btn-signout" class="btn-secondary">Leave room 🚪</button>
+    </footer>
   </div>
   <div class="screen" id="screen-quiz">
     <div class="game-topbar">

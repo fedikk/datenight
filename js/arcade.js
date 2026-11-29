@@ -3,10 +3,12 @@ import {
 } from "./arcade-logic.js";
 import { generateMemoryCards } from "../data/cards.js";
 import {
-  listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove
+  listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove, addWin
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel, fitBox } from "./ui.js";
 import { onBecomesTrue } from "./fx.js";
+import { winnerOf } from "./records-logic.js";
+import { nameKey } from "./story-logic.js";
 const winWatch = onBecomesTrue();
 import quoridor from "./quoridor.js";
 import dots from "./dots.js";
@@ -64,7 +66,7 @@ function gameContext() {
       $("btn-arcade-again").textContent = label;
       $("btn-arcade-again").classList.toggle("hidden", !show);
     },
-    move: fn => arcadeMove(roomCode, active, cur => {
+    move: fn => recordedMove(active, cur => {
       const next = fn(cur);
       if (!next) return undefined;
       return game.boxScores ? next : withWin(cur, next);
@@ -96,6 +98,22 @@ export function stopArcade() {
   unsubActive = unsubGame = null;
   active = state = null;
   $("screen-arcade").classList.remove("fit-screen");
+}
+
+// A move that ends a game adds one all-time win for that player (only the mover's phone writes it).
+async function recordedMove(game, fn) {
+  let prev = null;
+  const result = await arcadeMove(roomCode, game, cur => { prev = cur; return fn(cur); });
+  if (result.committed) {
+    const winner = winnerOf(result.snapshot.val());
+    if (winner && !winnerOf(prev)) addWin(game, nameKey(playerLabel(winner)));
+  }
+  return result;
+}
+
+export async function openArcadeGame(code, game) {
+  if (!(await getArcade(code, game))) await setArcade(code, game, FRESH[game]());
+  await setArcadeActive(code, game);
 }
 
 async function pickGame(game) {
@@ -135,7 +153,7 @@ function renderTTT() {
       className: "ttt-cell", textContent: cell ? TOKEN[cell] : "",
       disabled: !!cell || !!s.winner || s.turn !== me()
     });
-    btn.addEventListener("click", () => arcadeMove(roomCode, "ttt", cur => {
+    btn.addEventListener("click", () => recordedMove("ttt", cur => {
       if (cur.winner || cur.turn !== me() || cur.board[i]) return undefined;
       const b = [...cur.board];
       b[i] = me();
@@ -193,7 +211,7 @@ function scheduleFlipBack([a, b]) {
 }
 
 function flipCard(i) {
-  return arcadeMove(roomCode, "memory", cur => {
+  return recordedMove("memory", cur => {
     const flipped = cur.flipped || [];
     const cards = Object.values(cur.cards);
     if (cur.done || cur.turn !== me() || flipped.length >= 2 || flipped.includes(i) || cards[i].matched) return undefined;
@@ -226,7 +244,7 @@ function renderC4() {
       textContent: cell ? TOKEN[cell] : "",
       disabled: !myTurn || dropPieceC4(s.board, col) === -1
     });
-    btn.addEventListener("click", () => arcadeMove(roomCode, "c4", cur => {
+    btn.addEventListener("click", () => recordedMove("c4", cur => {
       if (cur.winner || cur.turn !== me()) return undefined;
       const idx = dropPieceC4(cur.board, col);
       if (idx === -1) return undefined;

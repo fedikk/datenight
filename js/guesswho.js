@@ -47,7 +47,7 @@ function build(ctx) {
   no.addEventListener("click", () => ui.ctx.move(cur => answer(cur, ui.ctx.me, false)));
 
   const grid = root.querySelector(".gw-grid");
-  new ResizeObserver(() => fitGrid(grid)).observe(grid);
+  new ResizeObserver(() => requestAnimationFrame(() => fitGrid(grid))).observe(grid);
 
   return { root, form, input, guessBtn, incoming, ctx };
 }
