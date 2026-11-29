@@ -12,9 +12,10 @@ import quoridor from "./quoridor.js";
 import dots from "./dots.js";
 import battleship from "./battleship.js";
 import guesswho from "./guesswho.js";
+import ladders from "./ladders.js";
 
 const TOKEN = { p1: "🐼", p2: "💕" };
-const EXTRA = { quoridor, dots, battleship, guesswho };
+const EXTRA = { quoridor, dots, battleship, guesswho, ladders };
 const MISMATCH_MS = 1200;
 
 let roomCode = null;

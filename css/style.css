@@ -505,3 +505,34 @@ body { overflow-x: hidden; }
 }
 .screen.active { padding-bottom: max(64px, env(safe-area-inset-bottom)); }
 body:has(.modal:not(.hidden)) #peek-panda { display: none; }
+
+/* ---------- Snakes & Ladders ---------- */
+.sl-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.sl-controls { display: flex; align-items: center; gap: 14px; }
+.sl-dice {
+  font-size: 3rem; line-height: 1; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 3px solid var(--pink-mid); border-radius: 16px; color: var(--pink-dark);
+}
+.sl-dice.rolling { animation: diceShake 0.16s linear infinite; }
+@keyframes diceShake { 25% { transform: rotate(-14deg) scale(1.05); } 75% { transform: rotate(14deg) scale(1.05); } }
+.sl-roll { font-size: 1.1rem; padding: 14px 26px; }
+.sl-msg { margin: 0; min-height: 1.3em; font-weight: 800; text-align: center; }
+.sl-lovecard { text-align: center; font-weight: 800; color: var(--pink-dark); padding: 10px 14px; animation: popIn 0.35s ease-out; }
+.sl-lovecard.hidden { display: none; }
+.sl-board { width: min(440px, 100%); height: auto; }
+.sl-road { fill: none; stroke: #fff; stroke-width: 64; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 3px 6px rgba(233, 30, 140, 0.15)); }
+.sl-tile rect { stroke: #fff; stroke-width: 3; }
+.sl-num { text-anchor: middle; dominant-baseline: middle; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 24px; fill: var(--panda-black); paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.sl-small { text-anchor: middle; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; fill: #fff; }
+.sl-labels { pointer-events: none; }
+.sl-love { text-anchor: middle; dominant-baseline: middle; font-size: 20px; }
+.sl-start { fill: var(--pink-light); stroke: var(--pink-mid); stroke-width: 3; }
+.sl-start-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 20px; fill: var(--pink-dark); }
+.sl-ladder line { stroke: #B07A4A; stroke-width: 7; stroke-linecap: round; }
+.sl-ladder, .sl-snake { opacity: 0.88; }
+.sl-token-bg { fill: #fff; stroke: var(--pink-dark); stroke-width: 3; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); }
+.sl-token.p1 .sl-token-bg { stroke: var(--panda-black); }
+.sl-token-face { text-anchor: middle; font-size: 30px; }
+@media (max-width: 640px) {
+  .sl-dice { font-size: 2.4rem; width: 54px; height: 54px; }
+}

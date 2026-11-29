@@ -10,6 +10,7 @@ A tiny private game hub for two. One of you creates a room, the other joins with
   - **🧱 Quoridor**: move your pawn or drop one of your 10 walls. First to reach the far side wins. Walls can never fully trap anyone.
   - **✏️ Dots & Boxes**: 5×5 boxes. Close a box and you play again.
   - **🚢 Battleship**: shuffle your fleet (4, 3, 3, 2) on an 8×8 sea, then take turns firing.
+  - **🐍 Snakes & Ladders**: a 48-square winding board. Roll the dice, climb ladders, dodge snakes, and do the challenge when you land on a 💕 love square. Exact roll to finish.
   - **🕵️ Guess Who?**: 40 hand-drawn cartoon people (7 hair styles, 6 hair colours, glasses, caps, beards, earrings, freckles). Ask yes/no questions in the game, cross out cards, and make your guess. A wrong guess loses!
 
 ## Setup
