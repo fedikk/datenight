@@ -635,15 +635,15 @@ body:has(#screen-quiz.active, #screen-draw.active, #screen-arcade.active) #peek-
 
 /* ---------- Wide screens: controls on the left, board on the right ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-  .q-wrap, .sl-wrap { flex-direction: row; align-items: stretch; gap: 24px; }
-  .q-wrap > .side-panel, .sl-wrap > .side-panel {
+  .q-wrap { flex-direction: row; align-items: stretch; gap: 24px; }
+  .q-wrap > .side-panel {
     flex: 0 0 280px; justify-content: center;
   }
   .q-modes { flex-direction: column; width: 100%; }
   .q-modes .q-mode { width: 100%; }
-  .sl-controls { flex-direction: column; }
-  .sl-dice { width: 96px; height: 96px; font-size: 4.4rem; }
-  .sl-lovecard { width: 100%; }
+  .sl-wrap > .side-panel { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+
+  .sl-lovecard { width: auto; max-width: 520px; padding: 6px 14px; }
 
   .bs-boards { flex-direction: row; gap: 28px; }
   .bs-col { flex: 1 1 0; }
@@ -662,3 +662,4 @@ body:has(#screen-quiz.active, #screen-draw.active, #screen-arcade.active) #peek-
   .fit-screen .gw-incoming .modal-actions { justify-content: center; }
 }
 .bs-col:not(.big) .bs-grid { width: min(100cqw, 100cqh, 300px); }
+.sl-board { max-width: none; }

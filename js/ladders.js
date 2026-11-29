@@ -2,7 +2,11 @@ import { freshLadders, applyRoll, LAST, COLS, LADDERS, SNAKES, LOVE, LOVE_PROMPT
 import { el, fitBox } from "./ui.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const W = 600, H = 860, CELL = 100;
+const CELL = 100;
+// 6x8 on tall screens, 8x6 on wide ones; squares stretch sideways (cw) so the board fills the space.
+let geo = { cols: COLS, rows: LAST / COLS, cw: CELL };
+const boardW = () => geo.cols * geo.cw;
+const boardH = () => geo.rows * CELL + 60;
 const TILE_COLORS = ["#FFD6E8", "#FFE9A8", "#CFE8FF", "#D8F5D6", "#E6D9FF", "#FFD8C2"];
 const SNAKE_COLORS = ["#66BB6A", "#9575CD", "#FF8A65", "#4DB6AC", "#F06292"];
 const DICE = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
@@ -17,11 +21,11 @@ const s = (tag, attrs = {}, text) => {
 };
 
 function center(n) {
-  if (n === 0) return { x: 70, y: H - 30 };
-  const row = Math.floor((n - 1) / COLS);
-  const idx = (n - 1) % COLS;
-  const col = row % 2 === 0 ? idx : COLS - 1 - idx;
-  return { x: col * CELL + CELL / 2, y: H - 60 - row * CELL - CELL / 2 };
+  if (n === 0) return { x: 70, y: boardH() - 30 };
+  const row = Math.floor((n - 1) / geo.cols);
+  const idx = (n - 1) % geo.cols;
+  const col = row % 2 === 0 ? idx : geo.cols - 1 - idx;
+  return { x: col * geo.cw + geo.cw / 2, y: boardH() - 60 - row * CELL - CELL / 2 };
 }
 
 function ladder(a, b) {
@@ -57,7 +61,8 @@ function snake(head, tail, i) {
 }
 
 function buildBoard(TOKEN) {
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "sl-board" });
+  const svg = s("svg", { viewBox: `0 0 ${boardW()} ${boardH()}`, class: "sl-board" });
+  svg.style.width = `min(100cqw, ${(boardW() / boardH() * 100).toFixed(2)}cqh)`;
   const road = [0, ...Array.from({ length: LAST }, (_, i) => i + 1)].map(center).map(p => `${p.x},${p.y}`).join(" ");
   svg.append(s("polyline", { points: road, class: "sl-road" }));
 
@@ -69,11 +74,11 @@ function buildBoard(TOKEN) {
   for (let n = 1; n <= LAST; n++) {
     const { x, y } = center(n);
     const g = s("g", { class: "sl-tile" + (n === LAST ? " finish" : "") });
-    g.append(s("rect", { x: x - 43, y: y - 43, width: 86, height: 86, rx: 22, fill: n === LAST ? "#FF85B3" : TILE_COLORS[n % TILE_COLORS.length] }));
+    g.append(s("rect", { x: x - geo.cw / 2 + 7, y: y - 43, width: geo.cw - 14, height: 86, rx: 22, fill: n === LAST ? "#FF85B3" : TILE_COLORS[n % TILE_COLORS.length] }));
     svg.append(g);
-    labels.append(s("text", { x: x - 22, y: y - 14, class: "sl-num" }, n === LAST ? "🏁" : String(n)));
+    labels.append(s("text", { x: x - geo.cw / 2 + 28, y: y - 14, class: "sl-num" }, n === LAST ? "🏁" : String(n)));
     if (n === LAST) labels.append(s("text", { x, y: y + 32, class: "sl-small" }, "Finish"));
-    if (LOVE.includes(n)) labels.append(s("text", { x: x + 22, y: y - 14, class: "sl-love" }, "💕"));
+    if (LOVE.includes(n)) labels.append(s("text", { x: x + geo.cw / 2 - 28, y: y - 14, class: "sl-love" }, "💕"));
   }
   for (const [a, b] of Object.entries(LADDERS)) svg.append(ladder(Number(a), b));
   Object.entries(SNAKES).forEach(([a, b], i) => svg.append(snake(a, b, i)));
@@ -108,10 +113,12 @@ function build(ctx) {
   const roll = el("button", { className: "btn-primary sl-roll", textContent: "Roll 🎲" });
   const msg = el("p", { className: "sl-msg" });
   const love = el("div", { className: "sl-lovecard card hidden" });
+  const box = fitBox(svg);
   const root = el("div", { className: "sl-wrap" }, [
     el("div", { className: "side-panel" }, [el("div", { className: "sl-controls" }, [dice, roll]), msg, love]),
-    fitBox(svg)
+    box
   ]);
+  new ResizeObserver(() => reshape(box)).observe(box);
   roll.addEventListener("click", () => {
     if (animating) return;
     roll.disabled = true;
@@ -119,6 +126,28 @@ function build(ctx) {
       .then(r => { if (!r.committed) roll.disabled = false; });
   });
   return { root, svg, tokens, dice, roll, msg, love };
+}
+
+function pickShape(box) {
+  const w = box.clientWidth, h = box.clientHeight;
+  if (!w || !h) return geo;
+  const cols = w > h * 1.1 ? 8 : 6;
+  const rows = LAST / cols;
+  const cw = (w / h) * (rows * CELL + 60) / cols;
+  return { cols, rows, cw: Math.round(Math.max(80, Math.min(190, cw))) };
+}
+
+function reshape(box) {
+  if (!ui) return;
+  const next = pickShape(box);
+  if (next.cols === geo.cols && Math.abs(next.cw - geo.cw) < 3) return;
+  geo = next;
+  const { svg, tokens } = buildBoard(ui.ctx.TOKEN);
+  box.replaceChildren(svg);
+  Object.assign(ui, { svg, tokens });
+  timers.forEach(clearTimeout);
+  timers = [];
+  if (ui.state) settle(ui.state, ui.ctx);
 }
 
 function describe(last, ctx) {
@@ -178,6 +207,7 @@ function render(st, ctx) {
     animating = false;
   }
   ui.ctx = ctx;
+  ui.state = st;
   const moves = st.moves || 0;
   if (shownMoves === null || moves < shownMoves || !st.last) {
     shownMoves = moves;
