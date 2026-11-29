@@ -6,12 +6,22 @@ import { freshGuessWho, ask, answer, guess, toggleDown } from '../js/guesswho-lo
 assert.equal(CHARACTERS.length, 24, '24 characters')
 assert.equal(new Set(CHARACTERS.map(c => c.id)).size, 24, 'unique ids')
 assert.equal(new Set(CHARACTERS.map(c => c.name)).size, 24, 'unique names')
+// cartoon people: classic Guess Who traits, each yes/no question splits the board usefully
 const count = key => CHARACTERS.reduce((m, c) => ({ ...m, [c[key]]: (m[c[key]] || 0) + 1 }), {})
-assert.deepEqual(Object.values(count('animal')), [4, 4, 4, 4, 4, 4], '6 animals x 4')
-assert.deepEqual(Object.values(count('accessory')), [6, 6, 6, 6], '4 accessories x 6')
-assert.deepEqual(Object.values(count('color')), [6, 6, 6, 6], '4 colours x 6')
-assert.deepEqual(Object.values(count('snack')), [8, 8, 8], '3 snacks x 8')
-assert.equal(new Set(CHARACTERS.map(c => `${c.animal}${c.accessory}${c.color}${c.snack}`)).size, 24, 'no two look the same')
+const holders = pred => CHARACTERS.filter(pred).length
+const between = (n, lo, hi, msg) => assert.ok(n >= lo && n <= hi, `${msg}: ${n} not in ${lo}..${hi}`)
+between(holders(c => c.glasses), 4, 10, 'glasses')
+between(holders(c => c.hat), 4, 10, 'hats')
+between(holders(c => c.earrings), 4, 10, 'earrings')
+between(holders(c => c.facialHair !== 'none'), 4, 10, 'beard or moustache')
+for (const [style, n] of Object.entries(count('hairStyle'))) between(n, 2, 8, `hair style ${style}`)
+const colours = count('hairColor')
+assert.ok(Object.keys(colours).length >= 5, 'at least 5 hair colours')
+for (const [colour, n] of Object.entries(colours)) between(n, 2, 8, `hair colour ${colour}`)
+assert.ok(Object.keys(count('skin')).length >= 4, 'a range of skin tones')
+const looks = CHARACTERS.map(c => [c.skin, c.hairStyle, c.hairColor, c.glasses, c.hat, c.facialHair, c.earrings, c.shirt].join('|'))
+assert.equal(new Set(looks).size, 24, 'no two look the same')
+assert.ok(CHARACTERS.every(c => !('animal' in c)), 'people, not animals')
 
 // secrets
 for (let i = 0; i < 50; i++) {

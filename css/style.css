@@ -362,9 +362,11 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 .gw-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .gw-card {
   position: relative; aspect-ratio: 3 / 4; border: 2px solid var(--pink-mid); border-radius: 12px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; padding: 4px 2px 6px;
   font-family: 'Nunito', sans-serif; transition: transform 0.15s, opacity 0.2s, filter 0.2s;
+  background: linear-gradient(#fff, var(--pink-pale)); overflow: hidden;
 }
+.gw-card .face { width: 100%; flex: 1; min-height: 0; }
 .gw-card:not(:disabled):hover { transform: translateY(-2px); }
 .gw-card.small { width: 84px; cursor: default; }
 .gw-card.down { opacity: 0.3; filter: grayscale(1); transform: scale(0.94); }
@@ -372,12 +374,55 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 .gw-card.answer { box-shadow: 0 0 0 4px #43A047; opacity: 1; filter: none; }
 .gw-card:disabled { cursor: default; color: inherit; }
 @keyframes pulse-card { 50% { box-shadow: 0 0 0 3px var(--pink-mid); } }
-.gw-face { font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1; }
-.gw-acc { position: absolute; top: 4px; left: 5px; font-size: 1rem; }
-.gw-snack { position: absolute; top: 4px; right: 5px; font-size: 0.9rem; }
-.gw-name { font-weight: 800; font-size: 0.8rem; margin-top: 4px; color: var(--panda-black); }
+.gw-name { font-weight: 800; font-size: 0.8rem; margin-top: 2px; color: var(--panda-black); }
 @media (max-width: 640px) {
   .gw-grid { grid-template-columns: repeat(4, 1fr); }
   .gw-top { grid-template-columns: 1fr; justify-items: center; }
   .gw-panel { width: 100%; }
+}
+
+/* ---------- Phones ---------- */
+html { -webkit-text-size-adjust: 100%; }
+button, a, input, textarea, canvas { touch-action: manipulation; }
+.btn-primary, .btn-secondary { white-space: nowrap; }
+.screen.active { min-height: 100dvh; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.modal-content { max-height: calc(100dvh - 32px); overflow-y: auto; }
+
+@media (max-width: 640px) {
+  .screen.active { padding: 14px 12px max(20px, env(safe-area-inset-bottom)); gap: 10px; }
+  .game-topbar h2 { font-size: 1.05rem; }
+  .back-btn { padding: 6px 12px; font-size: 0.85rem; }
+
+  /* names side by side, whose turn underneath */
+  .scorebar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .scorebar .score-pill { order: 1; text-align: center; font-size: 0.9rem; padding: 5px 8px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scorebar .turn-label { order: 3; grid-column: 1 / -1; text-align: center; font-size: 0.95rem; }
+  .scorebar .timer { order: 4; grid-column: 1 / -1; }
+  #draw-round { grid-column: auto; }
+  .scorebar:has(.timer) { grid-template-columns: 1fr 1fr; }
+  .scorebar:has(.timer) .turn-label, .scorebar:has(.timer) .timer { grid-column: auto; }
+  #quiz-team-score { grid-column: 1 / -1; justify-self: center; }
+
+  /* compact game pickers */
+  .hub-grid { gap: 10px; }
+  .game-card { padding: 12px 10px; gap: 2px; }
+  .game-card strong { font-size: 1.05rem; }
+  .game-card span:last-child { font-size: 0.82rem; }
+  .game-emoji { font-size: 2.1rem; }
+  #arcade-picker { grid-template-columns: 1fr 1fr; }
+
+  .modal { padding: 10px; }
+  .modal-content { padding: 16px 14px; }
+  .modal-question { font-size: 1.15rem; }
+  .final-score { font-size: 1.3rem; }
+  .draw-word { font-size: 1.3rem; }
+  .guess-area .btn-primary { padding: 10px 16px; }
+  .draw-result { font-size: 1.15rem; padding: 14px 20px; }
+}
+
+@media (max-width: 360px) {
+  .quiz-tile::before { font-size: 0.62rem; }
+  .gw-grid { gap: 5px; }
+  .gw-name { font-size: 0.7rem; }
 }

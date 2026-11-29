@@ -1,5 +1,6 @@
-import { CHARACTERS, ANIMALS, ACCESSORIES, COLORS, SNACKS, look } from "../data/characters.js";
+import { CHARACTERS } from "../data/characters.js";
 import { freshGuessWho, ask, answer, guess, toggleDown } from "./guesswho-logic.js";
+import { faceSVG } from "./faces.js";
 import { el } from "./ui.js";
 
 const other = p => (p === "p1" ? "p2" : "p1");
@@ -12,13 +13,7 @@ function card(ch, { small = false, down = false, picking = false } = {}) {
   const node = el("button", {
     className: "gw-card" + (small ? " small" : "") + (down ? " down" : "") + (picking ? " picking" : ""),
     title: ch.name
-  }, [
-    el("span", { className: "gw-acc", textContent: look(ACCESSORIES, ch.accessory).emoji }),
-    el("span", { className: "gw-face", textContent: look(ANIMALS, ch.animal).emoji }),
-    el("span", { className: "gw-snack", textContent: look(SNACKS, ch.snack).emoji }),
-    el("span", { className: "gw-name", textContent: ch.name })
-  ]);
-  node.style.background = look(COLORS, ch.color).hex;
+  }, [faceSVG(ch), el("span", { className: "gw-name", textContent: ch.name })]);
   return node;
 }
 
