@@ -5,6 +5,7 @@ import {
 import { showScreen, $, el } from "./ui.js";
 import { initFloaters, initPeekPanda } from "./fx.js";
 import { initTheme, themeButton } from "./theme.js";
+import { pandaCouple } from "./couple.js";
 import { startQuiz, stopQuiz } from "./quiz.js";
 import { startDraw, stopDraw } from "./draw.js";
 import { startArcade, stopArcade } from "./arcade.js";
@@ -142,6 +143,7 @@ async function init() {
 }
 
 initTheme();
+$("panda-mascot").replaceChildren(pandaCouple("home-couple"));
 initFloaters();
 document.getElementById("screen-home").append(themeButton());
 document.getElementById("hub-actions").append(themeButton());

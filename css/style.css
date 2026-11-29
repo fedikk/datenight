@@ -873,3 +873,74 @@ html.night .sl-start-label { fill: var(--night-pink); }
 html.night .react-btn:hover { background: var(--glass-strong); }
 html.night .dots-line:not(.drawn)::after { background: rgba(255, 255, 255, 0.14); }
 html.night .dots-line:not(:disabled):hover::after { background: var(--pink-mid); }
+
+/* ---------- Panda couple ---------- */
+.panda-couple svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home-couple { width: 190px; }
+.hub-couple { width: 150px; cursor: pointer; }
+.pc-panda { transform-box: fill-box; transform-origin: 50% 100%; }
+.pc-left { animation: pcBob 2.6s ease-in-out infinite; }
+.pc-right { animation: pcBob 2.6s ease-in-out 1.3s infinite; }
+@keyframes pcBob { 50% { translate: 0 -3px; } }
+.pc-head { transform-box: fill-box; transform-origin: 50% 90%; }
+.pc-eyes-open { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.pc-eyes-closed, .pc-frown, .pc-zzz { opacity: 0; transition: opacity 0.3s; }
+.pc-heart { transform-box: fill-box; transform-origin: center; animation: heartBeat 1.6s ease-in-out infinite; }
+@keyframes heartBeat { 0%, 100% { scale: 1; } 15% { scale: 1.2; } 30% { scale: 1; } 45% { scale: 1.12; } }
+.pc-arm-out { transform-box: fill-box; transform-origin: 50% 85%; }
+.pc-zzz { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: 18px; fill: var(--pink-dark); }
+
+/* wave: both lift an arm */
+.panda-couple.wave .pc-arm-out { animation: pcWave 0.5s ease-in-out infinite alternate; }
+.panda-couple.wave .pc-right .pc-arm-out { animation-delay: 0.25s; }
+@keyframes pcWave { from { rotate: 0deg; } to { rotate: 150deg; } }
+.panda-couple.wave .pc-left .pc-arm-out { animation-name: pcWaveL; }
+@keyframes pcWaveL { from { rotate: 0deg; } to { rotate: -150deg; } }
+
+/* hug: lean together, big heart */
+.panda-couple.hug .pc-left { animation: none; translate: 12px 0; rotate: 8deg; transition: translate 0.4s, rotate 0.4s; }
+.panda-couple.hug .pc-right { animation: none; translate: -12px 0; rotate: -8deg; transition: translate 0.4s, rotate 0.4s; }
+.panda-couple.hug .pc-heart { animation: heartPop 0.8s ease-in-out infinite; }
+.panda-couple.hug .pc-eyes-open { opacity: 0; }
+.panda-couple.hug .pc-eyes-closed { opacity: 1; }
+@keyframes heartPop { 50% { scale: 1.6; } }
+
+/* dance: hop and sway in turns */
+.panda-couple.dance .pc-left { animation: pcDance 0.5s ease-in-out infinite alternate; }
+.panda-couple.dance .pc-right { animation: pcDance 0.5s ease-in-out 0.25s infinite alternate; }
+.panda-couple.dance .pc-arm-out { animation: pcWave 0.25s ease-in-out infinite alternate; }
+.panda-couple.dance .pc-left .pc-arm-out { animation-name: pcWaveL; }
+@keyframes pcDance { from { translate: 0 0; rotate: -8deg; } to { translate: 0 -12px; rotate: 8deg; } }
+
+/* pout: heads down, frowns */
+.panda-couple.pout .pc-panda { animation: none; }
+.panda-couple.pout .pc-head { rotate: 0deg; translate: 0 4px; transition: translate 0.3s; }
+.panda-couple.pout .pc-smile { opacity: 0; }
+.panda-couple.pout .pc-frown { opacity: 1; }
+.panda-couple.pout .pc-heart { opacity: 0.25; animation: none; }
+
+/* sleep: eyes shut, heads tilted, z z Z */
+.panda-couple.sleep .pc-panda { animation: pcBreathe 3s ease-in-out infinite; }
+@keyframes pcBreathe { 50% { scale: 1.02 0.98; } }
+.panda-couple.sleep .pc-left .pc-head { rotate: 10deg; transition: rotate 0.6s; }
+.panda-couple.sleep .pc-right .pc-head { rotate: -10deg; transition: rotate 0.6s; }
+.panda-couple.sleep .pc-eyes-open { opacity: 0; }
+.panda-couple.sleep .pc-eyes-closed { opacity: 1; }
+.panda-couple.sleep .pc-zzz { opacity: 1; animation: zzz 2.4s ease-in-out infinite; }
+@keyframes zzz { 0% { translate: 0 6px; opacity: 0; } 30% { opacity: 1; } 100% { translate: 8px -14px; opacity: 0; } }
+
+/* short appearances during games */
+.couple-moment {
+  position: fixed; left: 50%; bottom: 0; width: 170px; z-index: 140; pointer-events: none;
+  translate: -50% 0; animation: momentIn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.couple-moment.leaving { transition: transform 0.45s ease-in, opacity 0.45s; transform: translateY(110%); opacity: 0; }
+@keyframes momentIn { from { transform: translateY(110%); } to { transform: none; } }
+html.night .pc-zzz { fill: var(--night-pink); }
+
+@media (max-width: 640px) {
+  .home-couple { width: 150px; }
+  .hub-couple { width: 120px; }
+  .couple-moment { width: 130px; }
+}
+body:has(#screen-hub.active) #peek-panda { display: none; }

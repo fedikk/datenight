@@ -7,7 +7,9 @@ import {
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
 import { onBecomesTrue } from "./fx.js";
+import { mascotMoment } from "./couple.js";
 const finishWatch = onBecomesTrue();
+let lastTeam = null;
 
 let unsub = null;
 let roomCode = null;
@@ -45,6 +47,9 @@ function render() {
 
   const complete = tiles.every(t => t.answered) && !state.activeQuestion;
   finishWatch(complete, "quiz");
+  const team = state.scores?.team || 0;
+  if (lastTeam !== null && team > lastTeam) mascotMoment("hug");
+  lastTeam = team;
   $("quiz-board").classList.toggle("hidden", complete);
   $("quiz-final").classList.toggle("hidden", !complete);
   if (complete) return renderFinal();

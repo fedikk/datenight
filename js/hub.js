@@ -5,6 +5,9 @@ import { listenRecords, listenArcadeAll, setSpin, listenSpin, setCurrentGame, se
 import { openArcadeGame } from "./arcade.js";
 import { $, el } from "./ui.js";
 import { celebrate } from "./fx.js";
+import { pandaCouple, setMood } from "./couple.js";
+
+const SLEEP_AFTER_MS = 90000;
 
 const SPIN_MAX_AGE_MS = 8000;
 let roomCode = null;
@@ -31,6 +34,7 @@ export function startHub(code) {
     setSpin(roomCode, { target, by: me(), at: serverNow() });
   });
   celebrateToday();
+  initCouple();
 }
 
 // ---------- Our story ----------
@@ -166,4 +170,21 @@ function onSpin(spin) {
     setTimeout(step, 60 + Math.pow(i / steps, 3) * 260);
   };
   step();
+}
+
+// ---------- The panda couple on the story card ----------
+
+function initCouple() {
+  const couple = pandaCouple("hub-couple");
+  $("story-couple").append(couple);
+  setMood(couple, "wave", 3500);
+  let idle = null;
+  const wake = () => {
+    if (couple.classList.contains("sleep")) setMood(couple, "wave", 2000);
+    clearTimeout(idle);
+    idle = setTimeout(() => setMood(couple, "sleep"), SLEEP_AFTER_MS);
+  };
+  for (const ev of ["pointerdown", "keydown", "scroll"]) window.addEventListener(ev, wake, { passive: true });
+  wake();
+  couple.addEventListener("click", () => setMood(couple, "hug", 2200));
 }

@@ -2,6 +2,14 @@
 
 A tiny private game hub for two. One of you creates a room, the other joins with a 4-digit code, and you play together in real time from anywhere.
 
+## Our story
+
+- **💞 Love counter** since 19.12.2019, live to the second, with a countdown to the next anniversary, a big celebration every 19 December, and little ones on every 19th and every 100 days.
+- **🐼🐼 The panda couple** (bow & cap) wave when you both arrive, hug on quiz matches, dance on wins, pout on losses and nap when the hub is idle.
+- **💌 Love notes** that wait until your partner next opens the site, and **live reactions** (💋 ❤️ 😂 🐼…) that fly across both screens.
+- **🌙 Date Night theme**: starry sky after 8pm (or whenever you tap 🌙).
+- **🎮 Game night menu** with all-time rivalry records 👑, "Continue" badges and a synced **🎲 Surprise us!** spin.
+
 ## Games
 
 - **🎯 Couple Quiz**: a Jeopardy-style board of 90 couple questions in 6 categories (Our Story, Who's More Likely, Know Me, Dreams & Future, Deep Talk, Just for Fun). Take turns picking tiles. You both answer secretly, then reveal together. If your answers match, the tile's points go to your shared team score, and the end screen shows how in sync you are.

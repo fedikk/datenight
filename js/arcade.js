@@ -6,10 +6,14 @@ import {
   listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove, addWin
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel, fitBox } from "./ui.js";
-import { onBecomesTrue } from "./fx.js";
+import { onBecomesTrue, celebrate } from "./fx.js";
+import { mascotMoment } from "./couple.js";
 import { winnerOf } from "./records-logic.js";
 import { nameKey } from "./story-logic.js";
-const winWatch = onBecomesTrue();
+const winWatch = onBecomesTrue(() => {
+  const w = winnerOf(state);
+  if (w && w !== window.APP.playerId) mascotMoment("pout"); else celebrate();
+});
 import quoridor from "./quoridor.js";
 import dots from "./dots.js";
 import battleship from "./battleship.js";

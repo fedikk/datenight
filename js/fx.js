@@ -1,4 +1,5 @@
 import { el } from "./ui.js";
+import { mascotMoment } from "./couple.js";
 
 const FLOATERS = ["🐼", "💕", "🎋", "🌸", "🐼", "💗", "🐼", "✨"];
 const CONFETTI = ["🐼", "💕", "💖", "🎉", "🌸", "✨", "🐾"];
@@ -23,6 +24,7 @@ export function initFloaters() {
 }
 
 export function celebrate() {
+  mascotMoment("dance");
   if (calm()) return;
   const layer = el("div", { className: "confetti" });
   for (let i = 0; i < 36; i++) {
@@ -55,12 +57,12 @@ export function initPeekPanda() {
 }
 
 // Fires once when a value flips from "nothing" to "something" (e.g. a winner appears), not on first load.
-export function onBecomesTrue() {
+export function onBecomesTrue(onFire = celebrate) {
   let last;
   return (value, key = "") => {
     const id = `${key}:${value ? 1 : 0}`;
     const fire = last !== undefined && last.startsWith(`${key}:`) && last.endsWith(":0") && value;
     last = id;
-    if (fire) celebrate();
+    if (fire) onFire();
   };
 }
