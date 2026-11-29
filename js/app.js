@@ -1,7 +1,11 @@
 import {
-  isConfigured, createRoom, joinRoom, rejoinRoom, listenPlayers, cleanStaleRooms
+  isConfigured, createRoom, joinRoom, rejoinRoom, listenPlayers, cleanStaleRooms,
+  listenCurrentGame, setCurrentGame, watchPresence
 } from "./firebase.js";
-import { showScreen, $ } from "./ui.js";
+import { showScreen, $, el } from "./ui.js";
+import { startQuiz, stopQuiz } from "./quiz.js";
+import { startDraw, stopDraw } from "./draw.js";
+import { startArcade, stopArcade } from "./arcade.js";
 
 window.APP = { roomCode: null, playerId: null, playerName: null, partnerName: null };
 
@@ -78,7 +82,47 @@ async function tryResume() {
   return true;
 }
 
-document.addEventListener("room-ready", () => showScreen("hub"));
+const GAMES = {
+  quiz: { start: startQuiz, stop: stopQuiz },
+  draw: { start: startDraw, stop: stopDraw },
+  arcade: { start: startArcade, stop: stopArcade }
+};
+let route = undefined;
+
+function goTo(game) {
+  if (game === route) return;
+  if (route && GAMES[route]) GAMES[route].stop();
+  route = game;
+  if (game && GAMES[game]) GAMES[game].start(window.APP.roomCode);
+  else showScreen("hub");
+}
+
+function setBanner(partnerOnline) {
+  const existing = $("disconnect-banner");
+  if (partnerOnline) return existing?.remove();
+  if (existing) return;
+  document.body.prepend(el("div", {
+    id: "disconnect-banner",
+    textContent: `Waiting for ${window.APP.partnerName || "your partner"} to come back… 🐼`
+  }));
+}
+
+document.addEventListener("room-ready", () => {
+  const { roomCode, playerId, playerName, partnerName } = window.APP;
+  $("hub-greeting").textContent = `${playerName} 💕 ${partnerName}`;
+  $("hub-room-code").textContent = roomCode;
+  listenCurrentGame(roomCode, goTo);
+  watchPresence(roomCode, playerId, setBanner);
+});
+
+document.querySelectorAll("[data-game]").forEach(btn =>
+  btn.addEventListener("click", () => setCurrentGame(window.APP.roomCode, btn.dataset.game)));
+document.querySelectorAll(".back-btn").forEach(btn =>
+  btn.addEventListener("click", () => setCurrentGame(window.APP.roomCode, null)));
+$("btn-signout").addEventListener("click", () => {
+  try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+  location.reload();
+});
 
 async function init() {
   if (!isConfigured) {

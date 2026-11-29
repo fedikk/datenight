@@ -247,3 +247,26 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 .c4-cell:disabled { cursor: default; color: inherit; }
 .c4-cell.last { animation: drop 0.35s ease-out; box-shadow: 0 0 0 3px #fff inset; }
 @keyframes drop { from { transform: translateY(-120px); } to { transform: translateY(0); } }
+
+/* ---------- Mascot + banner ---------- */
+.panda-bounce { display: inline-block; animation: pandaBounce 1.4s ease-in-out infinite; }
+@keyframes pandaBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+#disconnect-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--pink-dark); color: #fff; text-align: center;
+  padding: 12px 16px; font-weight: 800;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .title { font-size: 2rem; }
+  .game-topbar { grid-template-columns: auto 1fr; }
+  .game-topbar h2 { font-size: 1.15rem; }
+  .game-topbar > span { display: none; }
+  #quiz-board { grid-template-columns: repeat(3, 1fr); }
+  .quiz-category-header { display: none; }
+  .quiz-tile { font-size: 0.95rem; aspect-ratio: auto; padding: 8px 2px; }
+  .quiz-tile::before { content: attr(data-cat); display: block; font-size: 0.7rem; font-weight: 600; }
+  .reveal-grid { grid-template-columns: 1fr; }
+  .room-code { font-size: 2.6rem; }
+}

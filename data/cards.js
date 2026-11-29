@@ -1,4 +1,5 @@
-const EMOJIS = ["🐼", "🐾", "🎋", "🌸", "💕", "🍜", "🎮", "🌙"];
+// 🐼 is the card back, so it can't also be a face.
+const EMOJIS = ["🧸", "🐾", "🎋", "🌸", "💕", "🍜", "🎮", "🌙"];
 
 export function generateMemoryCards() {
   const cards = [...EMOJIS, ...EMOJIS].map(pairId => ({ pairId, matched: false }));
