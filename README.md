@@ -6,7 +6,11 @@ A tiny private game hub for two. One of you creates a room, the other joins with
 
 - **🎯 Couple Quiz**: a Jeopardy-style board of 90 couple questions in 6 categories (Our Story, Who's More Likely, Know Me, Dreams & Future, Deep Talk, Just for Fun). Take turns picking tiles. You both answer secretly, then reveal together. If your answers match, the tile's points go to your shared team score, and the end screen shows how in sync you are.
 - **🎨 Draw & Guess**: 6 rounds, 60 seconds each. One draws, the other guesses. Guessing earns 200 pts (+50 if within the first 20 s) and the artist gets 100.
-- **🕹️ Mini Arcade**: Tic-tac-toe (best of 3, 🐼 vs 💕), Memory Cards and Connect 4.
+- **🕹️ Mini Arcade**: Tic-tac-toe (best of 3, 🐼 vs 💕), Memory Cards, Connect 4, plus:
+  - **🧱 Quoridor**: move your pawn or drop one of your 10 walls. First to reach the far side wins. Walls can never fully trap anyone.
+  - **✏️ Dots & Boxes**: 5×5 boxes. Close a box and you play again.
+  - **🚢 Battleship**: shuffle your fleet (4, 3, 3, 2) on an 8×8 sea, then take turns firing.
+  - **🕵️ Guess Who?**: 24 animal cuties (hats, glasses, bows, colours, snacks). Ask yes/no questions in the game, cross out cards, and make your guess. A wrong guess loses!
 
 ## Setup
 

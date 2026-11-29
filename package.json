@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/quiz.test.js && node tests/draw.test.js && node tests/arcade.test.js"
+    "test": "node tests/quiz.test.js && node tests/draw.test.js && node tests/arcade.test.js && node tests/quoridor.test.js && node tests/dots.test.js && node tests/battleship.test.js && node tests/guesswho.test.js"
   }
 }

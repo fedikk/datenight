@@ -6,8 +6,13 @@ import {
   listenArcadeActive, setArcadeActive, getArcade, setArcade, listenArcade, arcadeMove
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
+import quoridor from "./quoridor.js";
+import dots from "./dots.js";
+import battleship from "./battleship.js";
+import guesswho from "./guesswho.js";
 
 const TOKEN = { p1: "🐼", p2: "💕" };
+const EXTRA = { quoridor, dots, battleship, guesswho };
 const MISMATCH_MS = 1200;
 
 let roomCode = null;
@@ -29,8 +34,41 @@ const FRESH = {
   c4: (prev) => {
     const starter = prev ? other(prev.starter || "p2") : "p1";
     return { board: Array(42).fill(""), turn: starter, starter, winner: "", scores: prev?.scores || zero() };
-  }
+  },
+  ...Object.fromEntries(Object.entries(EXTRA).map(([key, game]) => [key, prev => ({
+    ...game.fresh(prev ? other(prev.starter || "p2") : "p1"),
+    scores: game.boxScores ? zero() : (prev?.scores || zero())
+  })]))
 };
+
+// A finished game adds one win to the winner's tally (Dots & Boxes scores boxes instead).
+function withWin(cur, next) {
+  if (!next.winner || next.winner === "draw" || cur.winner) return next;
+  return { ...next, scores: { ...(cur.scores || zero()), [next.winner]: (cur.scores?.[next.winner] || 0) + 1 } };
+}
+
+function gameContext() {
+  const game = EXTRA[active];
+  return {
+    me: me(),
+    partner: window.APP.partnerName,
+    TOKEN,
+    board: $("arcade-board"),
+    statusText,
+    playerLabel,
+    setStatus: text => { $("arcade-status").textContent = text; },
+    setAgain: (show, label = "Rematch 🔁") => {
+      $("btn-arcade-again").textContent = label;
+      $("btn-arcade-again").classList.toggle("hidden", !show);
+    },
+    move: fn => arcadeMove(roomCode, active, cur => {
+      const next = fn(cur);
+      if (!next) return undefined;
+      return game.boxScores ? next : withWin(cur, next);
+    }),
+    rerender: () => render()
+  };
+}
 
 export function startArcade(code) {
   stopArcade();
@@ -64,7 +102,8 @@ function render() {
   if (!state) return;
   $("arcade-score-p1").textContent = `${TOKEN.p1} ${playerLabel("p1")}: ${state.scores?.p1 || 0}`;
   $("arcade-score-p2").textContent = `${TOKEN.p2} ${playerLabel("p2")}: ${state.scores?.p2 || 0}`;
-  ({ ttt: renderTTT, memory: renderMemory, c4: renderC4 })[active]();
+  if (EXTRA[active]) EXTRA[active].render(state, gameContext());
+  else ({ ttt: renderTTT, memory: renderMemory, c4: renderC4 })[active]();
 }
 
 function statusText(winner, turn) {
