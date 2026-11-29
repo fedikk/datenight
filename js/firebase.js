@@ -1,0 +1,71 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getDatabase, ref, get, set, update, remove, push, onValue, onChildAdded,
+  onDisconnect, runTransaction
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { firebaseConfig } from "./config.js";
+
+export const isConfigured = !Object.values(firebaseConfig).some(v => String(v).includes("REPLACE"));
+
+const app = isConfigured ? initializeApp(firebaseConfig) : null;
+export const db = app ? getDatabase(app) : null;
+
+const roomRef = (roomCode, path = "") => ref(db, `rooms/${roomCode}${path ? "/" + path : ""}`);
+const partnerOf = id => (id === "p1" ? "p2" : "p1");
+
+// ---------- Rooms ----------
+
+async function goOnline(roomCode, playerId) {
+  const onlineRef = roomRef(roomCode, `players/${playerId}/online`);
+  await onDisconnect(onlineRef).set(false);
+  await set(onlineRef, true);
+}
+
+export async function createRoom(playerName) {
+  let code;
+  do {
+    code = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+  } while ((await get(roomRef(code))).exists());
+
+  await set(roomRef(code), {
+    created: Date.now(),
+    players: { p1: { name: playerName, score: 0, online: true } }
+  });
+  await goOnline(code, "p1");
+  return { roomCode: code, playerId: "p1" };
+}
+
+export async function joinRoom(roomCode, playerName) {
+  const snap = await get(roomRef(roomCode));
+  if (!snap.exists()) throw new Error("Room not found");
+  if (snap.val().players?.p2) throw new Error("Room is full");
+  await set(roomRef(roomCode, "players/p2"), { name: playerName, score: 0, online: true });
+  await goOnline(roomCode, "p2");
+  return { playerId: "p2" };
+}
+
+// Re-attach after a page reload; returns false if the room is gone.
+export async function rejoinRoom(roomCode, playerId) {
+  const snap = await get(roomRef(roomCode, `players/${playerId}`));
+  if (!snap.exists()) return false;
+  await goOnline(roomCode, playerId);
+  return true;
+}
+
+export function listenPlayers(roomCode, cb) {
+  return onValue(roomRef(roomCode, "players"), snap => cb(snap.val() || {}));
+}
+
+export function watchPresence(roomCode, localId, cb) {
+  return onValue(roomRef(roomCode, `players/${partnerOf(localId)}/online`), snap => cb(snap.val() === true));
+}
+
+export async function cleanStaleRooms() {
+  const snap = await get(ref(db, "rooms"));
+  const cutoff = Date.now() - 86400000;
+  const tasks = [];
+  snap.forEach(child => {
+    if ((child.val().created || 0) < cutoff) tasks.push(remove(child.ref));
+  });
+  await Promise.all(tasks);
+}

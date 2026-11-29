@@ -11,8 +11,27 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="screen active" id="screen-home"><h1>Home</h1></div>
-  <div class="screen" id="screen-waiting"><h1>Waiting</h1></div>
+  <div class="screen active" id="screen-home">
+    <div id="panda-mascot" class="panda-bounce"></div>
+    <h1 class="title">DateNight 🐼</h1>
+    <p class="subtitle">Games for two cuties 💕</p>
+    <div class="card lobby-card">
+      <label for="input-name">Your name</label>
+      <input id="input-name" class="input-field" maxlength="16" placeholder="e.g. Fedi" autocomplete="off">
+      <button id="btn-create" class="btn-primary">Create Room 💕</button>
+      <div class="separator">— or —</div>
+      <input id="input-code" class="input-field code-input" maxlength="4" inputmode="numeric" placeholder="4-digit code" autocomplete="off">
+      <button id="btn-join" class="btn-primary">Join Room 🎮</button>
+      <p id="error-msg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-waiting">
+    <h2>Your room code</h2>
+    <div id="room-code-display" class="room-code">----</div>
+    <p>Share this code with your partner 💕</p>
+    <p class="waiting-line"><span class="spin">🐼</span> Waiting for them to join…</p>
+  </div>
   <div class="screen" id="screen-hub"><h1>Hub</h1></div>
   <div class="screen" id="screen-quiz"><h1>Quiz</h1></div>
   <div class="screen" id="screen-draw"><h1>Draw</h1></div>
