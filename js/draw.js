@@ -2,10 +2,11 @@ import { WORDS } from "../data/words.js";
 import { validateGuess, roundScores, TOTAL_ROUNDS, ROUND_MS } from "./draw-logic.js";
 import {
   getDrawState, initDrawState, listenDrawState, updateDraw, newStroke, updateStrokePoints,
-  listenStrokes, clearStrokes, submitGuess, serverNow
+  listenStrokes, clearStrokes, submitGuess, serverNow, claimOnce, addWin
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
 import { onBecomesTrue } from "./fx.js";
+import { nameKey } from "./story-logic.js";
 const correctWatch = onBecomesTrue();
 const finishWatch = onBecomesTrue();
 
@@ -169,6 +170,7 @@ function render() {
 function renderFinal() {
   const s = state.scores || { p1: 0, p2: 0 };
   const winner = s.p1 === s.p2 ? null : s.p1 > s.p2 ? "p1" : "p2";
+  if (winner) claimOnce(roomCode, "draw/recorded").then(first => { if (first) addWin("draw", nameKey(playerLabel(winner))); });
   const again = el("button", { className: "btn-primary", textContent: "Play again 🔁" });
   again.addEventListener("click", () => initDrawState(roomCode, ROUND_MS));
   $("draw-final").replaceChildren(

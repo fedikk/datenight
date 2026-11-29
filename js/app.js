@@ -8,6 +8,7 @@ import { startQuiz, stopQuiz } from "./quiz.js";
 import { startDraw, stopDraw } from "./draw.js";
 import { startArcade, stopArcade } from "./arcade.js";
 import { startHub } from "./hub.js";
+import { initSocial } from "./social.js";
 
 window.APP = { roomCode: null, playerId: null, playerName: null, partnerName: null };
 
@@ -116,6 +117,7 @@ document.addEventListener("room-ready", () => {
   listenCurrentGame(roomCode, goTo);
   watchPresence(roomCode, playerId, setBanner);
   startHub(roomCode);
+  initSocial(roomCode);
 });
 
 document.querySelectorAll(".back-btn").forEach(btn =>

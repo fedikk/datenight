@@ -233,3 +233,31 @@ export function setSpin(roomCode, spin) {
 export function listenSpin(roomCode, cb) {
   return onValue(roomRef(roomCode, "spin"), snap => cb(snap.val()));
 }
+
+// ---------- Reactions & love notes ----------
+
+export function sendReaction(roomCode, playerId, emoji) {
+  return set(roomRef(roomCode, `reactions/${playerId}`), { emoji, at: serverNow(), n: Math.random() });
+}
+
+export function listenReactions(roomCode, cb) {
+  return onValue(roomRef(roomCode, "reactions"), snap => cb(snap.val() || {}));
+}
+
+export function sendNote(toKey, note) {
+  return set(coupleRef(`notes/${toKey}`), { ...note, at: serverNow() });
+}
+
+export function listenNote(myKey, cb) {
+  return onValue(coupleRef(`notes/${myKey}`), snap => cb(snap.val()));
+}
+
+export function clearNote(myKey) {
+  return remove(coupleRef(`notes/${myKey}`));
+}
+
+// True for exactly one caller: used so only one phone records a finished game.
+export async function claimOnce(roomCode, path) {
+  const result = await runTransaction(roomRef(roomCode, path), done => (done ? undefined : true));
+  return result.committed;
+}

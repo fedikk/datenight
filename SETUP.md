@@ -16,12 +16,16 @@ You need two free things: a **Firebase project** (for the real-time sync) and a 
     "rooms": {
       ".read": true,
       ".write": true
+    },
+    "couple": {
+      ".read": true,
+      ".write": true
     }
   }
 }
 ```
 
-The room code is the only "password". That's fine for a two-person game, but don't store anything secret in it.
+The room code is the only "password". That's fine for a two-person game, but don't store anything secret in it. `couple` holds what outlives a room: your love notes and all-time game records.
 
 ## 2. Copy your web config
 

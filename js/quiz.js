@@ -3,7 +3,7 @@ import {
   buildBoard, isBoardComplete, bothReady, whoMatch, addTeamPoints, syncPercent, fillName, MAX_TEAM_POINTS
 } from "./quiz-logic.js";
 import {
-  getQuizState, initQuizState, listenQuizState, claimTile, updateQuiz, setRevealReady
+  getQuizState, initQuizState, listenQuizState, claimTile, updateQuiz, setRevealReady, setBestSync
 } from "./firebase.js";
 import { showScreen, $, el, other, playerLabel } from "./ui.js";
 import { onBecomesTrue } from "./fx.js";
@@ -140,6 +140,7 @@ function renderModal() {
 function renderFinal() {
   const team = state.scores?.team || 0;
   const pct = syncPercent(team);
+  setBestSync(pct);
   const verdict = pct >= 80 ? "Certified soulmates 💞🐼"
     : pct >= 50 ? "Pretty in sync, cuties 🐼💕"
     : pct >= 25 ? "Still learning each other, and that's the fun part 😄"
