@@ -944,3 +944,126 @@ html.night .pc-zzz { fill: var(--night-pink); }
   .couple-moment { width: 130px; }
 }
 body:has(#screen-hub.active) #peek-panda { display: none; }
+
+/* ---------- Hub fills exactly one screen ---------- */
+#screen-hub.active {
+  height: 100dvh; min-height: 0; overflow-y: auto; gap: 10px;
+  padding-top: 14px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+#screen-hub.active > * { flex-shrink: 0; }
+#screen-hub .hub-footer { margin-top: 0; }
+
+/* ---------- Cute ring countdown ---------- */
+.story-card { padding: 14px 20px; }
+.love-counter { gap: 14px; align-items: flex-start; }
+.love-counter .ring-unit {
+  --ring: 86px; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 0; padding: 0; background: none; border: none; box-shadow: none;
+}
+.love-counter .ring-days { --ring: 104px; }
+.ring-unit svg { width: var(--ring); height: var(--ring); transform: rotate(-90deg); overflow: visible; }
+.ring-bg { fill: rgba(255, 255, 255, 0.75); stroke: rgba(233, 30, 140, 0.13); stroke-width: 7; }
+.ring-fg { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 0 3px rgba(233, 30, 140, 0.35)); }
+.ring-days .ring-fg { stroke: #B79CFF; }
+.ring-hours .ring-fg { stroke: #E91E8C; }
+.ring-minutes .ring-fg { stroke: #FF85B3; }
+.ring-seconds .ring-fg { stroke: #FF5FA2; }
+.love-counter .ring-unit b {
+  position: absolute; top: calc(var(--ring) / 2); left: 50%; transform: translate(-50%, -50%);
+  font-size: calc(var(--ring) * 0.34); line-height: 1; color: var(--pink-dark);
+}
+.love-counter .ring-days b { font-size: calc(var(--ring) * 0.25); }
+.love-counter .ring-unit span { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: lowercase; font-weight: 800; color: #8a6a7a; }
+html.night .ring-bg { fill: rgba(255, 255, 255, 0.08); stroke: rgba(255, 255, 255, 0.14); }
+html.night .love-counter .ring-unit { background: none; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ---------- Game posters (level-select style) ---------- */
+.menu-head { gap: 10px; }
+.game-menu {
+  flex: 1 1 0 !important; min-height: 160px; width: 100%;
+  display: grid; gap: 12px; justify-content: center; align-content: center;
+}
+.game-tile {
+  display: block; position: relative; width: var(--w); aspect-ratio: 0.64; padding: 0; overflow: hidden; text-align: left;
+  border-radius: calc(var(--w) * 0.08); border: 3px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: 0 8px 22px rgba(60, 10, 50, 0.25);
+  font-family: 'Nunito', sans-serif; color: #fff; cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.game-tile:hover, .game-tile.spin-hl, .game-tile:focus-visible {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 0 3px #fff, 0 0 26px 8px rgba(255, 95, 162, 0.75);
+  border-color: #fff; outline: none;
+}
+.game-tile.spin-win { box-shadow: 0 0 0 4px #fff, 0 0 40px 14px rgba(255, 95, 162, 0.9); }
+.tile-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.tile-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.22) 42%, rgba(255, 255, 255, 0.22) 58%, transparent 58%);
+}
+.tile-art::after {
+  content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.35), transparent 55%);
+}
+.tile-emoji {
+  position: relative; z-index: 1; font-size: calc(var(--w) * 0.46); margin-top: calc(var(--w) * 0.1);
+  filter: drop-shadow(0 calc(var(--w) * 0.03) calc(var(--w) * 0.04) rgba(0, 0, 0, 0.3)); transition: transform 0.25s;
+}
+.game-tile:hover .tile-emoji { transform: scale(1.12) rotate(-6deg); }
+.tile-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: calc(var(--w) * 0.07) calc(var(--w) * 0.08) 0; display: flex; flex-direction: column; }
+.tile-kicker {
+  font-size: max(0.55rem, calc(var(--w) * 0.068)); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  opacity: 0.95; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile-num {
+  font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: calc(var(--w) * 0.24); line-height: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.tile-caption {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 1px;
+  padding: calc(var(--w) * 0.06) calc(var(--w) * 0.07) calc(var(--w) * 0.07);
+  background: linear-gradient(180deg, rgba(25, 10, 35, 0.15), rgba(25, 10, 35, 0.6));
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.game-tile .tile-name {
+  font-family: 'Fredoka', 'Nunito', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1;
+  font-size: max(0.62rem, calc(var(--w) * 0.088));
+}
+.game-tile .tile-record, .game-tile .tile-record.empty {
+  margin: 0; color: rgba(255, 255, 255, 0.92); font-weight: 700; font-size: max(0.52rem, calc(var(--w) * 0.062));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.game-tile .tile-badge { top: auto; bottom: auto; top: calc(var(--w) * 0.07); right: calc(var(--w) * 0.06); z-index: 3; font-size: max(0.55rem, calc(var(--w) * 0.062)); }
+html.night .game-tile {
+  background: linear-gradient(160deg, var(--c1), var(--c2)); border-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff;
+}
+html.night .game-tile .tile-name { color: #fff; }
+
+@media (max-width: 640px) {
+  #screen-hub.active { gap: 8px; padding-top: 10px; }
+  .story-card { padding: 10px 8px; gap: 4px; }
+  .story-card .story-couple { display: none; }
+  .love-counter { gap: 8px; }
+  .love-counter .ring-unit { --ring: 66px; }
+  .love-counter .ring-days { --ring: 78px; }
+  .love-counter .ring-unit span { font-size: 0.68rem; }
+  .story-label, .story-next { font-size: 0.85rem; }
+  .game-menu { gap: 8px; }
+  .hub-footer { font-size: 0.85rem; }
+  .hub-footer .btn-secondary { padding: 6px 12px; font-size: 0.85rem; }
+}
+.game-menu { --w: 150px; }
+.love-counter .ring-unit.ring-days b { font-size: calc(var(--ring) * 0.25); }
+.love-counter .ring-unit:not(.ring-days) b { font-size: calc(var(--ring) * 0.34); }
+@media (max-width: 640px) {
+  .menu-head h2 { font-size: 1.15rem; white-space: nowrap; }
+  .menu-head .btn-primary { padding: 9px 16px; font-size: 0.92rem; }
+  .story-label { margin-bottom: 2px; }
+  .love-counter .ring-unit { --ring: 62px; gap: 2px; }
+  .love-counter .ring-unit.ring-days { --ring: 72px; }
+  .game-tile .tile-record, .game-tile .tile-kicker { display: none; }
+  .game-tile .tile-name { font-size: max(0.6rem, calc(var(--w) * 0.11)); }
+  .tile-emoji { margin-top: calc(var(--w) * -0.02); font-size: calc(var(--w) * 0.5); }
+  .tile-num { font-size: calc(var(--w) * 0.26); }
+}

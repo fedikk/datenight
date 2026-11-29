@@ -23,6 +23,7 @@ export function startHub(code) {
   if (roomCode) return;
   roomCode = code;
   renderMenu();
+  new ResizeObserver(() => requestAnimationFrame(() => fitPosters($("game-menu")))).observe($("game-menu"));
   updateStory();
   setInterval(updateStory, 1000);
   listenRecords(r => { records = r; renderMenu(); });
@@ -46,9 +47,24 @@ function updateStory() {
   $("lc-minutes").textContent = pad(t.minutes);
   $("lc-seconds").textContent = pad(t.seconds);
   const a = nextAnniversary();
+  setRing("days", a.isToday ? 1 : (365 - a.daysLeft) / 365);
+  setRing("hours", (t.hours + t.minutes / 60) / 24);
+  setRing("minutes", (t.minutes + t.seconds / 60) / 60);
+  setRing("seconds", t.seconds / 60);
   $("story-next").textContent = a.isToday
     ? `🎂 Happy ${a.years} years together! 💞`
     : `🎂 ${a.years} years together ${a.daysLeft === 1 ? "tomorrow!" : `in ${a.daysLeft} days`}`;
+}
+
+const RING_LENGTH = 2 * Math.PI * 44;
+const lastRing = {};
+function setRing(unit, progress) {
+  const ring = $(`ring-${unit}`);
+  // jump without animating backwards when a ring wraps around (59 → 00)
+  ring.style.transition = progress < (lastRing[unit] ?? 0) ? "none" : "";
+  ring.style.strokeDasharray = RING_LENGTH;
+  ring.style.strokeDashoffset = RING_LENGTH * (1 - Math.max(0.005, progress));
+  lastRing[unit] = progress;
 }
 
 function celebrateToday() {
@@ -108,22 +124,39 @@ function inProgress(game) {
 }
 
 function renderMenu() {
-  const menu = $("game-menu");
-  menu.replaceChildren(...SECTIONS.map(section => el("section", { className: "menu-section" }, [
-    el("h3", { className: "menu-title", textContent: section.label }),
-    el("div", { className: "menu-grid" }, GAMES.filter(g => g.section === section.key).map(tile))
-  ])));
+  $("game-menu").replaceChildren(...GAMES.map(tile));
 }
 
-function tile(game) {
+// Poster cards: pick the column count that gives the biggest cards while all of them fit on screen.
+const POSTER_RATIO = 0.64; // width / height
+const POSTER_GAP = 12;
+function fitPosters(menu) {
+  const W = menu.clientWidth, H = menu.clientHeight;
+  if (!W || !H) return;
+  const n = GAMES.length;
+  let best = { size: 0, cols: 5 };
+  for (let cols = 2; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const size = Math.min((W - POSTER_GAP * (cols - 1)) / cols, ((H - POSTER_GAP * (rows - 1)) / rows) * POSTER_RATIO, 220);
+    if (size > best.size + 0.5 || (Math.abs(size - best.size) <= 0.5 && n % cols === 0)) best = { size, cols };
+  }
+  const px = Math.floor(best.size);
+  menu.style.gridTemplateColumns = `repeat(${best.cols}, ${px}px)`;
+  menu.style.setProperty("--w", `${px}px`);
+}
+
+function tile(game, i) {
   const record = recordLine(game);
+  const section = SECTIONS.find(s => s.key === game.section).short;
   const node = el("button", { className: "game-tile" }, [
-    el("span", { className: "tile-cover" }, [el("span", { className: "tile-emoji", textContent: game.emoji })]),
-    el("span", { className: "tile-body" }, [
+    el("span", { className: "tile-art" }, [el("span", { className: "tile-emoji", textContent: game.emoji })]),
+    el("span", { className: "tile-top" }, [
+      el("span", { className: "tile-kicker", textContent: section }),
+      el("span", { className: "tile-num", textContent: String(i + 1).padStart(2, "0") })
+    ]),
+    el("span", { className: "tile-caption" }, [
       el("strong", { className: "tile-name", textContent: game.name }),
-      el("span", { className: "tile-desc", textContent: game.desc }),
-      el("span", { className: "tile-tags" }, [el("span", { className: "tag", textContent: `⏱ ${game.time}` })]),
-      el("span", { className: "tile-record" + (record ? "" : " empty"), textContent: record || "No games yet" })
+      el("span", { className: "tile-record" + (record ? "" : " empty"), textContent: record || `⏱ ${game.time} · tap to play` })
     ])
   ]);
   node.dataset.game = game.id;

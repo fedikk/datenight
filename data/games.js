@@ -1,8 +1,8 @@
 // Everything the game-night menu shows. "arcade" games open straight inside the Mini Arcade.
 export const SECTIONS = [
-  { key: "talk", label: "💬 Talk & Love" },
-  { key: "brain", label: "🧠 Brain Battles" },
-  { key: "luck", label: "🎲 Luck & Fun" }
+  { key: "talk", label: "💬 Talk & Love", short: "💬 Talk" },
+  { key: "brain", label: "🧠 Brain Battles", short: "🧠 Brain" },
+  { key: "luck", label: "🎲 Luck & Fun", short: "🎲 Luck" }
 ];
 
 export const GAMES = [
