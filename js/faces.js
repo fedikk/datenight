@@ -27,6 +27,7 @@ export function faceSVG(ch) {
 
   // long hair falls behind the shoulders
   if (ch.hairStyle === "long") add("path", { d: "M24 44 Q22 82 30 92 L70 92 Q78 82 76 44 Z", fill: hair });
+  if (ch.hairStyle === "ponytail") add("path", { d: "M64 26 Q92 28 86 66 Q82 74 78 66 Q82 46 66 38 Z", fill: hair });
 
   add("path", { d: "M14 100 Q16 78 36 74 L64 74 Q84 78 86 100 Z", fill: shirt });
   add("path", { d: "M42 74 L50 84 L58 74 Z", fill: darker(shirt, 0.25) });
@@ -45,6 +46,8 @@ export function faceSVG(ch) {
     for (const [cx, cy, r] of [[30, 34, 8], [36, 24, 9], [46, 19, 9], [56, 19, 9], [65, 24, 9], [71, 34, 8], [27, 44, 6], [73, 44, 6]]) {
       add("circle", { cx, cy, r, fill: hair });
     }
+  } else if (ch.hairStyle === "spiky") {
+    add("path", { d: "M27 46 L25 28 L33 31 L34 17 L42 26 L48 12 L54 25 L62 15 L64 28 L73 22 L71 34 L73 46 Q70 32 58 30 Q48 34 36 30 Q30 34 27 46 Z", fill: hair });
   } else if (ch.hairStyle === "bald") {
     add("path", { d: "M27 46 Q27 36 31 32 L31 46 Z", fill: hair });
     add("path", { d: "M73 46 Q73 36 69 32 L69 46 Z", fill: hair });
@@ -75,6 +78,11 @@ export function faceSVG(ch) {
   add("path", { d: "M50 48 Q48 54 51 55", stroke: darker(skin, 0.3), "stroke-width": 1.6, fill: "none", "stroke-linecap": "round" });
   add("ellipse", { cx: 35, cy: 54, rx: 3.5, ry: 2, fill: "#FF9EC7", opacity: 0.55 });
   add("ellipse", { cx: 65, cy: 54, rx: 3.5, ry: 2, fill: "#FF9EC7", opacity: 0.55 });
+  if (ch.freckles) {
+    for (const [cx, cy] of [[31, 51], [35.5, 52], [33, 55.5], [69, 51], [64.5, 52], [67, 55.5]]) {
+      add("circle", { cx, cy, r: 1.5, fill: darker(skin, 0.5) });
+    }
+  }
 
   if (ch.facialHair === "beard") {
     add("path", { d: "M29 50 Q30 72 50 74 Q70 72 71 50 Q66 62 58 62 L42 62 Q34 62 29 50 Z", fill: hair });

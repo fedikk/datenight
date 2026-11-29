@@ -3,24 +3,27 @@ import { CHARACTERS } from '../data/characters.js'
 import { freshGuessWho, ask, answer, guess, toggleDown } from '../js/guesswho-logic.js'
 
 // 24 characters, every trait well spread so yes/no questions are useful
-assert.equal(CHARACTERS.length, 24, '24 characters')
-assert.equal(new Set(CHARACTERS.map(c => c.id)).size, 24, 'unique ids')
-assert.equal(new Set(CHARACTERS.map(c => c.name)).size, 24, 'unique names')
+assert.equal(CHARACTERS.length, 40, '40 characters')
+assert.equal(new Set(CHARACTERS.map(c => c.id)).size, 40, 'unique ids')
+assert.equal(new Set(CHARACTERS.map(c => c.name)).size, 40, 'unique names')
 // cartoon people: classic Guess Who traits, each yes/no question splits the board usefully
 const count = key => CHARACTERS.reduce((m, c) => ({ ...m, [c[key]]: (m[c[key]] || 0) + 1 }), {})
 const holders = pred => CHARACTERS.filter(pred).length
 const between = (n, lo, hi, msg) => assert.ok(n >= lo && n <= hi, `${msg}: ${n} not in ${lo}..${hi}`)
-between(holders(c => c.glasses), 4, 10, 'glasses')
-between(holders(c => c.hat), 4, 10, 'hats')
-between(holders(c => c.earrings), 4, 10, 'earrings')
-between(holders(c => c.facialHair !== 'none'), 4, 10, 'beard or moustache')
-for (const [style, n] of Object.entries(count('hairStyle'))) between(n, 2, 8, `hair style ${style}`)
+between(holders(c => c.glasses), 6, 18, 'glasses')
+between(holders(c => c.hat), 6, 18, 'hats')
+between(holders(c => c.earrings), 6, 18, 'earrings')
+between(holders(c => c.freckles), 6, 18, 'freckles')
+between(holders(c => c.facialHair !== 'none'), 6, 18, 'beard or moustache')
+const styles = count('hairStyle')
+assert.ok(['short', 'long', 'curly', 'bun', 'bald', 'ponytail', 'spiky'].every(s => styles[s]), 'seven hair styles')
+for (const [style, n] of Object.entries(styles)) between(n, 3, 12, `hair style ${style}`)
 const colours = count('hairColor')
-assert.ok(Object.keys(colours).length >= 5, 'at least 5 hair colours')
-for (const [colour, n] of Object.entries(colours)) between(n, 2, 8, `hair colour ${colour}`)
-assert.ok(Object.keys(count('skin')).length >= 4, 'a range of skin tones')
-const looks = CHARACTERS.map(c => [c.skin, c.hairStyle, c.hairColor, c.glasses, c.hat, c.facialHair, c.earrings, c.shirt].join('|'))
-assert.equal(new Set(looks).size, 24, 'no two look the same')
+assert.ok(Object.keys(colours).length >= 6, 'at least 6 hair colours')
+for (const [colour, n] of Object.entries(colours)) between(n, 3, 12, `hair colour ${colour}`)
+assert.ok(Object.keys(count('skin')).length >= 5, 'a range of skin tones')
+const looks = CHARACTERS.map(c => [c.skin, c.hairStyle, c.hairColor, c.glasses, c.hat, c.facialHair, c.earrings, c.freckles, c.shirt].join('|'))
+assert.equal(new Set(looks).size, 40, 'no two look the same')
 assert.ok(CHARACTERS.every(c => !('animal' in c)), 'people, not animals')
 
 // secrets

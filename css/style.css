@@ -359,7 +359,7 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 .gw-wait { margin: 0; text-align: left; }
 .gw-log { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: #8a6a7a; }
 .gw-hint { margin: 0; }
-.gw-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.gw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .gw-card {
   position: relative; aspect-ratio: 3 / 4; border: 2px solid var(--pink-mid); border-radius: 12px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; padding: 4px 2px 6px;
@@ -376,7 +376,9 @@ h1, h2, h3 { color: var(--pink-dark); font-weight: 800; margin: 8px 0; text-alig
 @keyframes pulse-card { 50% { box-shadow: 0 0 0 3px var(--pink-mid); } }
 .gw-name { font-weight: 800; font-size: 0.8rem; margin-top: 2px; color: var(--panda-black); }
 @media (max-width: 640px) {
-  .gw-grid { grid-template-columns: repeat(4, 1fr); }
+  .gw-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .gw-name { font-size: 0.68rem; }
+  .gw-card { border-radius: 9px; padding: 2px 1px 4px; }
   .gw-top { grid-template-columns: 1fr; justify-items: center; }
   .gw-panel { width: 100%; }
 }
