@@ -33,7 +33,49 @@
     <p class="waiting-line"><span class="spin">🐼</span> Waiting for them to join…</p>
   </div>
   <div class="screen" id="screen-hub"><h1>Hub</h1></div>
-  <div class="screen" id="screen-quiz"><h1>Quiz</h1></div>
+  <div class="screen" id="screen-quiz">
+    <div class="game-topbar">
+      <button class="btn-secondary back-btn">🏠 Hub</button>
+      <h2>Couple Quiz 🎯</h2>
+      <span></span>
+    </div>
+    <div id="quiz-scores" class="scorebar">
+      <span id="score-p1" class="score-pill"></span>
+      <span id="quiz-turn" class="turn-label"></span>
+      <span id="score-p2" class="score-pill"></span>
+    </div>
+    <div id="quiz-board"></div>
+    <div id="quiz-final" class="card final-card hidden"></div>
+
+    <div id="quiz-modal" class="modal hidden">
+      <div class="card modal-content">
+        <p id="quiz-category-label" class="modal-tag"></p>
+        <p id="quiz-question-text" class="modal-question"></p>
+
+        <div id="quiz-standard-section">
+          <p id="quiz-answer-text" class="modal-answer hidden"></p>
+          <div class="modal-actions">
+            <button id="btn-show-answer" class="btn-secondary">Show answer 👀</button>
+            <button id="btn-correct" class="btn-primary">✅ Correct</button>
+            <button id="btn-wrong" class="btn-secondary">❌ Wrong</button>
+          </div>
+          <p id="quiz-judge-wait" class="muted"></p>
+        </div>
+
+        <div id="quiz-aboutus-section">
+          <p class="muted">Answer secretly, then reveal together. No points, just giggles 💕</p>
+          <textarea id="my-answer" class="input-field" rows="2" maxlength="140" placeholder="Your answer…"></textarea>
+          <button id="btn-reveal-ready" class="btn-primary">Ready to reveal 🐼</button>
+          <p id="aboutus-wait" class="muted"></p>
+          <div id="aboutus-reveal" class="reveal-grid hidden">
+            <div class="reveal-box"><strong id="reveal-name-p1"></strong><p id="reveal-p1"></p></div>
+            <div class="reveal-box"><strong id="reveal-name-p2"></strong><p id="reveal-p2"></p></div>
+          </div>
+          <button id="btn-aboutus-done" class="btn-primary hidden">Next 🐼</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="screen" id="screen-draw"><h1>Draw</h1></div>
   <div class="screen" id="screen-arcade"><h1>Arcade</h1></div>
 

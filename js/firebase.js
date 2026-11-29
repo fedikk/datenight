@@ -69,3 +69,44 @@ export async function cleanStaleRooms() {
   });
   await Promise.all(tasks);
 }
+
+// ---------- Shared ----------
+
+export function setCurrentGame(roomCode, game) {
+  return set(roomRef(roomCode, "currentGame"), game);
+}
+
+export function listenCurrentGame(roomCode, cb) {
+  return onValue(roomRef(roomCode, "currentGame"), snap => cb(snap.val()));
+}
+
+// ---------- Quiz ----------
+
+export async function getQuizState(roomCode) {
+  return (await get(roomRef(roomCode, "quiz"))).val();
+}
+
+export function initQuizState(roomCode, board) {
+  return set(roomRef(roomCode, "quiz"), {
+    tiles: board.tiles, scores: { p1: 0, p2: 0 }, currentTurn: "p1", activeQuestion: null, revealReady: null
+  });
+}
+
+export function listenQuizState(roomCode, cb) {
+  return onValue(roomRef(roomCode, "quiz"), snap => cb(snap.val()));
+}
+
+// Atomically flips one tile to answered; false if the other player got there first.
+export async function claimTile(roomCode, tileIndex) {
+  const result = await runTransaction(roomRef(roomCode, `quiz/tiles/${tileIndex}/answered`),
+    answered => (answered ? undefined : true));
+  return result.committed;
+}
+
+export function updateQuiz(roomCode, patch) {
+  return update(roomRef(roomCode, "quiz"), patch);
+}
+
+export function setRevealReady(roomCode, playerId, answer) {
+  return set(roomRef(roomCode, `quiz/revealReady/${playerId}`), { ready: true, answer });
+}
