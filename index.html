@@ -106,7 +106,36 @@
     <div id="draw-final" class="card final-card hidden"></div>
     <div id="draw-result" class="draw-result hidden"></div>
   </div>
-  <div class="screen" id="screen-arcade"><h1>Arcade</h1></div>
+  <div class="screen" id="screen-arcade">
+    <div class="game-topbar">
+      <button class="btn-secondary back-btn">🏠 Hub</button>
+      <h2>Mini Arcade 🕹️</h2>
+      <span></span>
+    </div>
+    <div id="arcade-picker" class="hub-grid">
+      <button class="card game-card" data-arcade="ttt">
+        <span class="game-emoji">🐼</span><strong>Tic-tac-toe</strong><span>Pandas vs hearts, best of 3</span>
+      </button>
+      <button class="card game-card" data-arcade="memory">
+        <span class="game-emoji">🃏</span><strong>Memory Cards</strong><span>Take turns finding the pairs</span>
+      </button>
+      <button class="card game-card" data-arcade="c4">
+        <span class="game-emoji">💕</span><strong>Connect 4</strong><span>Line up four in a row</span>
+      </button>
+    </div>
+    <div id="arcade-game" class="arcade-game hidden">
+      <div class="scorebar">
+        <span id="arcade-score-p1" class="score-pill"></span>
+        <span id="arcade-status" class="turn-label"></span>
+        <span id="arcade-score-p2" class="score-pill"></span>
+      </div>
+      <div id="arcade-board"></div>
+      <div class="modal-actions">
+        <button id="btn-arcade-again" class="btn-primary hidden">Rematch 🔁</button>
+        <button id="btn-arcade-games" class="btn-secondary">🕹️ Other games</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>

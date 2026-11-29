@@ -155,3 +155,30 @@ export function clearStrokes(roomCode) {
 export function submitGuess(roomCode, playerId, text) {
   return push(roomRef(roomCode, "draw/guesses"), { by: playerId, text });
 }
+
+// ---------- Arcade ----------
+
+export function listenArcadeActive(roomCode, cb) {
+  return onValue(roomRef(roomCode, "arcade/active"), snap => cb(snap.val()));
+}
+
+export function setArcadeActive(roomCode, game) {
+  return set(roomRef(roomCode, "arcade/active"), game);
+}
+
+export async function getArcade(roomCode, game) {
+  return (await get(roomRef(roomCode, `arcade/${game}`))).val();
+}
+
+export function setArcade(roomCode, game, state) {
+  return set(roomRef(roomCode, `arcade/${game}`), state);
+}
+
+export function listenArcade(roomCode, game, cb) {
+  return onValue(roomRef(roomCode, `arcade/${game}`), snap => cb(snap.val()));
+}
+
+// fn(current) returns the next state, or undefined to reject the move.
+export function arcadeMove(roomCode, game, fn) {
+  return runTransaction(roomRef(roomCode, `arcade/${game}`), current => (current ? fn(current) : undefined));
+}
